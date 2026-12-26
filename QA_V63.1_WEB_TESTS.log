@@ -1,0 +1,70 @@
+PASS: All 46 JavaScript files parsed by Node
+PASS: 78 HTML paths, 8 CSS asset references, media assets, build identifier
+PASS: Script, stylesheet and vendor checksums
+PASS dashboard rendering, date details, individual review move and weekly summary
+✔ tests/dashboard-ui.test.cjs (216.030036ms)
+PASS dashboard calculations, confidence weighting, backlog dates, weekly counts, study target and individual rescheduling
+✔ tests/dashboard.test.cjs (614.146067ms)
+✔ fresh exam setup and legacy UPSC records retain existing date without migration (64.83196ms)
+✔ JEE/NEET/CAT profiles and calendar validation (8.996265ms)
+✔ custom exam countdown, cutoff and checkpoints follow editable date; no UPSC scheduled tests (5.05496ms)
+✔ WebView compatibility restores missing methods and preserves Blob attachments (8.67445ms)
+PASS master dates, 108 topics, subject milestones, daily budgets and independent rescheduling
+✔ tests/execution.test.cjs (478.380283ms)
+PASS first question recovery with numbered statements and repeated cover notice
+✔ tests/first-question-recovery.test.cjs (674.309657ms)
+✔ real library plus Strategy Lab wrapper renders populated synced library and preserves records (17.386015ms)
+✔ re-enter Tests after changing the active workspace and receiving synchronized attempts (24.663735ms)
+✔ filtering after strategy wrapper loads keeps settings, controls, and correct attempt counts (3.203798ms)
+✔ direct card call without index is backward-compatible, including missing legacy attempts (12.629157ms)
+✔ empty workspace remains a proper library view and not an exception (1.472823ms)
+✔ large populated library renders through decorated cards with correct counts (3370.059355ms)
+✔ legacy UPSC preserved in full; JEE, NEET and CAT start empty and each retains separate test, revision, hours and notes (21.433269ms)
+✔ fresh account gets only chosen goal; editing a saved goal date retains all records (0.500318ms)
+✔ reset only clears selected goal; archived PDFs are retained and mapped for cloud serialization (0.669518ms)
+✔ malformed and duplicate nested records rejected without modifying previous workspace (0.482592ms)
+✔ cloud payload UPSC compatibility view does not lose current goal or saved tests (0.866328ms)
+PASS pasted key application resets verification and clears conflicting answers
+✔ tests/paste-answer-key.test.cjs (349.019312ms)
+PASS preparation tabs, CSAT entry, checkpoint recall and test diagnosis rendering
+✔ tests/preparation-ui.test.cjs (832.205116ms)
+PASS schedule CSV validation and audit, test diagnosis, monthly calculations
+✔ tests/preparation.test.cjs (357.851849ms)
+PASS count inference, manual override, uncertain-count handling and markdown text
+✔ tests/question-count.test.cjs (414.498837ms)
+✔ actual timed-question wrapper exposes only selected answer, including changes and clearing (5.915809ms)
+✔ actual practice and mistake quiz render selection, correct and incorrect feedback (3.256926ms)
+✔ actual confidence controller updates one pressed state and clears correctly (2.075623ms)
+✔ stylesheet contract excludes choices from global orange rule and loads light-only overrides after mobile styles (2.525718ms)
+PASS 108 unique topics and empty completion history
+PASS 21 December D1 rolls into January correctly
+PASS Invalid and post-exam dates rejected
+PASS Every day fits 600 minutes and has two different main subjects
+PASS Day 2 is optional and adds one checkpoint per topic
+PASS 78 remaining topics without catch-up
+PASS Consolidation is measured from last subject D30
+PASS Retry changes only one checkpoint
+PASS Deleting a topic clears its checks and retains unrelated checks
+PASS No checkpoint after configured exam date
+PASS Maximum two starts, separate subjects and FLT day reserved
+PASS Plan survives the app JSON backup representation
+12 checks passed
+✔ tests/revision.test.cjs (1034.460414ms)
+PASS chart rendering, legend, accessible data and subject filtering
+✔ tests/subject-chart-ui.test.cjs (343.36033ms)
+PASS separate subject series, skipped denominator, missing data, filter colors, 15-attempt limit and custom labels
+✔ tests/subject-trends.test.cjs (184.91171ms)
+PASS text form creates review draft with selected metadata and CSAT marks
+✔ tests/text-quiz-ui.test.cjs (160.526166ms)
+PASS pasted combined/separate formats, answers, conflicts, missing questions and validation
+✔ tests/text-quiz.test.cjs (199.086241ms)
+✔ repository-subpath PDF imports and worker URLs (8.874464ms)
+✔ browser shell keeps desktop and mobile layouts and excludes native bridge (1.031382ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3833.700524
