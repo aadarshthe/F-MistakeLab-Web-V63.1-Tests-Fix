@@ -1,0 +1,150 @@
+/* Real glass controls and Android download promotion.
+   The original app controls and event bindings are retained. */
+@layer pastel {
+  html[data-ml-theme=light] body:not(.dark) :is(#m-head,#m-dock) button:not([aria-current=page]) {
+    background:transparent!important;color:var(--ink)!important;border-color:transparent!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) header {
+    position:relative;isolation:isolate;background:var(--bg)!important;color:var(--ink)!important;
+    border-bottom:1px solid #FFFFFF!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) header .ml34-header-art {display:none!important}
+  html[data-ml-theme=light] body:not(.dark) header>div:not(#cloudBar) {color:var(--ink)!important;letter-spacing:.095em}
+  html[data-ml-theme=light] body:not(.dark) header::before,
+  html[data-ml-theme=light] body:not(.dark) header::after {
+    content:'';z-index:-1;position:absolute;pointer-events:none;filter:blur(.3px);
+    box-shadow:inset 10px 10px 28px #FFFFFF80,inset -5px -7px 20px #FFFFFF33;
+  }
+  html[data-ml-theme=light] body:not(.dark) header::before {
+    width:min(24%,230px);height:125px;right:5%;top:25px;border-radius:64% 36% 37% 63% / 48% 55% 45% 52%;
+    background:linear-gradient(142deg,#FFF6D7,var(--pastel-yellow));
+    opacity:.85;rotate:-10deg;
+  }
+  html[data-ml-theme=light] body:not(.dark) header::after {
+    width:130px;height:94px;right:15%;bottom:12px;border-radius:38% 62% 64% 36% / 59% 37% 63% 41%;
+    background:linear-gradient(145deg,#FFF1F3,var(--pastel-pink));
+    opacity:.7;rotate:12deg;
+  }
+  html[data-ml-theme=light] body:not(.dark) #cloudBar {
+    position:relative;isolation:isolate;display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+    gap:9px!important;max-width:100%!important;width:auto!important;padding:14px!important;margin:18px 0 0!important;
+    border:1px solid #FFFFFF!important;border-radius:27px!important;
+    background:linear-gradient(147deg,#FFFFFFB8 2%,#FFFFFF63 51%,#A9D3EF2C 100%)!important;
+    box-shadow:0 12px 30px #1111110B,inset 0 1px 2px #FFFFFF,inset 0 -2px 3px #FFFFFFB0!important;
+    backdrop-filter:blur(22px) saturate(130%)!important;-webkit-backdrop-filter:blur(22px) saturate(130%)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(#cloudBar button:not([hidden]),#cloudAccount,#cloudStatus) {
+    --liquid-tone:var(--pastel-white);
+    position:relative;display:inline-flex!important;align-items:center!important;justify-content:center;
+    gap:10px!important;flex:0 0 auto;max-width:100%;width:auto;min-height:45px;padding:10px 16px!important;
+    border:1px solid #FFFFFFE5!important;border-radius:999px!important;
+    color:var(--pastel-black)!important;font:700 14px/1.35 MistakeManrope,system-ui,sans-serif!important;letter-spacing:0!important;
+    background:
+      radial-gradient(ellipse at 22% 3%,#FFFFFFE3 0%,#FFFFFF38 19%,transparent 53%),
+      linear-gradient(166deg,#FFFFFF36 0%,transparent 52%,#FFFFFF64 100%),
+      var(--liquid-tone)!important;
+    box-shadow:inset 0 2px 3px #FFFFFFE6,inset 0 -2px 3px #FFFFFFAE,0 0 0 1px #1111110C,0 5px 15px color-mix(in srgb,var(--liquid-tone) 70%,#11111112)!important;
+    overflow-wrap:anywhere;white-space:normal;text-align:left;
+  }
+  /* These are the original IDs, so dynamically changing status text does not lose its icon. */
+  html[data-ml-theme=light] body:not(.dark) #cloudAccount {--liquid-tone:var(--pastel-yellow);justify-content:flex-start;min-width:0}
+  html[data-ml-theme=light] body:not(.dark) #cloudLogin {--liquid-tone:var(--pastel-white)}
+  html[data-ml-theme=light] body:not(.dark) #cloudSync {--liquid-tone:var(--pastel-mint)}
+  html[data-ml-theme=light] body:not(.dark) #cloudReload {--liquid-tone:var(--pastel-pink)}
+  html[data-ml-theme=light] body:not(.dark) #ml-sync-check {--liquid-tone:var(--pastel-blue)}
+  html[data-ml-theme=light] body:not(.dark) #exam-goal-settings {--liquid-tone:var(--pastel-white)}
+  html[data-ml-theme=light] body:not(.dark) #cloudSignout {--liquid-tone:var(--pastel-pink)}
+  html[data-ml-theme=light] body:not(.dark) #cloudStatus {
+    justify-content:flex-start;flex:1 1 190px;min-width:0;font-size:12px!important;font-weight:500!important;background:#FFFFFF8C!important;
+    box-shadow:inset 0 1px 2px white,0 2px 7px #11111109!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #cloudBar :is(button,#cloudAccount,#cloudStatus)::before {
+    content:'';width:20px;height:20px;flex:0 0 20px;display:block!important;background:currentColor;
+    -webkit-mask:var(--glass-icon) center/contain no-repeat;mask:var(--glass-icon) center/contain no-repeat;
+  }
+  html[data-ml-theme=light] body:not(.dark) #cloudBar button::after {content:none!important;display:none!important}
+  html[data-ml-theme=light] body:not(.dark) #cloudBar button[hidden] {display:none!important}
+  html[data-ml-theme=light] body:not(.dark) #cloudBar button:disabled {opacity:.53}
+  html[data-ml-theme=light] body:not(.dark) #cloudBar button:enabled:hover {filter:brightness(1.025);box-shadow:inset 0 2px 3px #FFFFFF,inset 0 -2px 3px #FFFFFFD0,0 0 0 1px #1111111A,0 9px 20px color-mix(in srgb,var(--liquid-tone) 70%,#1111111A)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet header {background:transparent!important}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet header::before,
+  html[data-ml-theme=light] body:not(.dark) #m-sheet header::after {content:none}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet #cloudBar {padding:10px!important;gap:8px!important}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet #cloudBar :is(#cloudAccount,#cloudStatus) {width:100%!important}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet #cloudBar button:not([hidden]) {flex:1 1 auto!important}
+  html[data-ml-theme=light] body:not(.dark) #m-sheet #cloudBar button:not([hidden]) {font-size:13px!important;padding:10px 12px!important}
+  @media (max-width:950px) {
+    html[data-ml-theme=light] body:not(.dark) #cloudBar {padding:11px!important;gap:7px!important}
+    html[data-ml-theme=light] body:not(.dark) #cloudBar :is(button:not([hidden]),#cloudAccount,#cloudStatus) {font-size:13px!important;padding:8px 12px!important;min-height:44px}
+  }
+  @media (max-width:800px) {
+    html[data-ml-theme=light] body:not(.dark) header::before,
+    html[data-ml-theme=light] body:not(.dark) header::after {content:none}
+  }
+}
+
+/* The download is a website navigation link, not a new native application. */
+.android-promo {
+  --android-ink:#111111;
+  --android-border:#FFFFFF;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  box-sizing:border-box;width:100%;max-width:100%;margin:12px 0 0;padding:16px 18px;
+  background:linear-gradient(118deg,#FFFFFFD9 0%,#F7F3EFDC 48%,#A9D3EF48 100%);
+  border:1px solid var(--android-border);border-radius:24px;box-shadow:0 6px 22px #11111109,inset 0 1px white;
+  color:var(--android-ink);position:relative;isolation:isolate;
+}
+.android-promo .android-promo-copy {min-width:0;flex:1 1 200px}
+.android-promo h2 {font:750 clamp(18px,2vw,23px)/1.15 MistakeManrope,system-ui,sans-serif!important;color:inherit;margin:0 0 5px!important;letter-spacing:-.035em!important}
+.android-promo p {font:500 12px/1.5 MistakeManrope,system-ui,sans-serif!important;color:#666666;margin:0!important;letter-spacing:0!important}
+.android-promo .android-download {
+  position:relative;display:inline-flex;align-items:center;flex:0 0 auto;gap:12px;max-width:100%;box-sizing:border-box;
+  padding:8px 9px 8px 12px;min-height:58px;text-decoration:none;letter-spacing:0!important;
+  font:700 15px/1.1 MistakeManrope,system-ui,sans-serif;color:#111111!important;
+  background:radial-gradient(ellipse at 15% 0%,#FFFFFFF5,transparent 59%),linear-gradient(155deg,#F3FFF8,#B7E1D1 80%);
+  border:1px solid white;border-radius:999px;box-shadow:inset 0 2px 2px #FFFFFF,inset 0 -2px 4px #FFFFFFC9,0 0 0 1px #B7E1D1,0 8px 20px #B7E1D170;
+}
+.android-promo .android-bot {width:32px;height:32px;flex:none;color:#111111}
+.android-promo .android-download-text {display:flex;flex-direction:column;gap:3px;min-width:0;color:inherit}
+.android-promo .android-download-text small {font:650 10px/1.1 MistakeManrope,system-ui,sans-serif!important;color:inherit!important;letter-spacing:.035em!important}
+.android-promo .android-download-text strong {font:800 19px/1.15 MistakeManrope,system-ui,sans-serif!important;color:inherit!important}
+.android-promo .android-arrow {
+  display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;color:white;background:#111111;border-radius:50%;
+}
+.android-promo .android-arrow svg {width:22px;height:22px}
+.android-promo .android-download:focus-visible {outline:3px solid #245789;outline-offset:4px}
+body.dark .android-promo {--android-ink:#F7F3EF;--android-border:#393939;background:#171717;box-shadow:none}
+body.dark .android-promo p {color:#bbb}
+body.dark .android-promo .android-download {box-shadow:none}
+#cloudGate .android-promo {width:100%;max-width:570px;margin-top:16px}
+#cloudGate .android-promo h2 {font-size:19px!important}
+#cloudGate .android-promo p {font-size:12px!important}
+#cloudGate .web-mobile-landing .android-promo {padding:14px}
+@media(max-width:800px) {
+  .android-promo {padding:14px;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .android-promo .android-promo-copy {flex-basis:100%}
+  .android-promo .android-download {width:100%;justify-content:space-between}
+  .android-promo .android-download-text {flex:1}
+  #m-home .android-promo {margin:12px 0 20px}
+  #m-sheet header>.android-promo {display:flex!important}
+}
+@media(min-width:801px) {
+  #m-home .android-promo {display:none}
+}
+
+@media(prefers-reduced-transparency:reduce) {
+  @layer pastel {
+    html[data-ml-theme=light] body:not(.dark) :is(#nav,#workspace-toolbar,#m-head,#m-dock,#cloudBar,.hours-week,.m-week) {
+      backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important;
+    }
+  }
+}
+
+/* Icon masks: independent of changing button text. */
+html[data-ml-theme=light] body:not(.dark) #cloudAccount{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%202.5%208%2012%2013l9.5-5L12%203Zm-9.5%209%209.5%205%209.5-5M2.5%2016%2012%2021l9.5-5%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #cloudLogin{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%208a4%204%200%201%201-8%200%204%204%200%200%201%208%200ZM4%2021v-2a8%208%200%200%201%2016%200v2Z%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #cloudSync{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010a8%208%200%200%200-14-5L3%208m0-5v5h5m-4%206a8%208%200%200%200%2014%205l3-3m0%205v-5h-5%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #cloudReload{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2018a5%205%200%200%201-.5-10%207%207%200%200%201%2013.6%201.8A4.1%204.1%200%200%201%2019%2018M12%2010v10m-4-4%204%204%204-4%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #cloudSignout{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6m4-13%205%205-5%205m-7-5h12%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #cloudStatus{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2018H6a5%205%200%200%201-.5-10%207%207%200%200%201%2013.6%201.8A4.1%204.1%200%200%201%2019%2018h-2m-8-2%203%203%204-5%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #ml-sync-check{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%203%206v6c0%205%203%208%209%2010%206-2%209-5%209-10V6l-9-4Zm-4%2010%203%203%205-6%22%2F%3E%3C%2Fsvg%3E")}
+html[data-ml-theme=light] body:not(.dark) #exam-goal-settings{--glass-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2012a8%208%200%201%201-8-8m4%208a4%204%200%201%201-4-4m0%204%209-9m-4%200h4v4%22%2F%3E%3C%2Fsvg%3E")}

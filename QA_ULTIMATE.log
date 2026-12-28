@@ -1,0 +1,96 @@
+MistakeLab V63.1 Ultimate Web — executed QA
+PASS dashboard rendering, date details, individual review move and weekly summary
+✔ tests/dashboard-ui.test.cjs (339.537914ms)
+PASS dashboard calculations, confidence weighting, backlog dates, weekly counts, study target and individual rescheduling
+✔ tests/dashboard.test.cjs (341.686617ms)
+✔ fresh exam setup and legacy UPSC records retain existing date without migration (56.168432ms)
+✔ JEE/NEET/CAT profiles and calendar validation (5.837482ms)
+✔ custom exam countdown, cutoff and checkpoints follow editable date; no UPSC scheduled tests (10.492025ms)
+✔ WebView compatibility restores missing methods and preserves Blob attachments (4.313677ms)
+✔ Complete exact Batch 3 master data reaches execution and dashboard (29.443771ms)
+PASS first question recovery with numbered statements and repeated cover notice
+✔ tests/first-question-recovery.test.cjs (280.217493ms)
+✔ real library plus Strategy Lab wrapper renders populated synced library and preserves records (19.025063ms)
+✔ re-enter Tests after changing the active workspace and receiving synchronized attempts (17.708845ms)
+✔ filtering after strategy wrapper loads keeps settings, controls, and correct attempt counts (14.239859ms)
+✔ direct card call without index is backward-compatible, including missing legacy attempts (10.476615ms)
+✔ empty workspace remains a proper library view and not an exception (3.524358ms)
+✔ large populated library renders through decorated cards with correct counts (1945.991709ms)
+✔ reveals only when a card intersects, and never uses persistent fill (11.667361ms)
+✔ hero and seven date pills animate in short staggered sequences (4.831912ms)
+✔ countdown redraw and DOM replacement do not replay the same card (4.334967ms)
+✔ dark mode has the same bounded motion; reduced motion disables it (9.430638ms)
+✔ changing to dark or reduced motion cancels a running animation (7.827577ms)
+✔ tests and smart practice do not receive route animation (4.107143ms)
+✔ hidden content is not observed; expanded content is discovered (4.721266ms)
+✔ motion CSS covers both themes and respects reduced motion (0.856514ms)
+✔ timed exam question changes and selection animate without correctness feedback (9.841544ms)
+✔ actual Smart Practice checked state triggers correct and incorrect feedback once (8.229584ms)
+✔ numeric animation parser never reinterprets timers, dates, placeholder or mixed content (5.721176ms)
+✔ decorative active-nav indicator moves from actual aria-current coordinates (7.131862ms)
+✔ study ring uses real aria-valuenow and preserves original progress source (2.027604ms)
+✔ legacy UPSC preserved in full; JEE, NEET and CAT start empty and each retains separate test, revision, hours and notes (6.150566ms)
+✔ fresh account gets only chosen goal; editing a saved goal date retains all records (0.587163ms)
+✔ reset only clears selected goal; archived PDFs are retained and mapped for cloud serialization (1.030729ms)
+✔ malformed and duplicate nested records rejected without modifying previous workspace (0.744245ms)
+✔ cloud payload UPSC compatibility view does not lose current goal or saved tests (0.726372ms)
+PASS pasted key application resets verification and clears conflicting answers
+✔ tests/paste-answer-key.test.cjs (168.41768ms)
+✔ the six exact reference colors replace the forest palette (2.134312ms)
+✔ original cloud control IDs are retained with individual glass tones and icon masks (0.742311ms)
+✔ weekly days and quiz semantic colors remain distinct and accessible (0.791543ms)
+✔ Android link uses exact artifact URL with secure external navigation and accessible icon (0.354159ms)
+✔ promotion mounts below account and landing actions, plus mobile quick actions without duplicates (8.619991ms)
+✔ ripple runs and cleans up without intercepting existing actions (3.46115ms)
+✔ ripple runs in dark as well, but is disabled with reduced motion (4.319227ms)
+PASS preparation tabs, CSAT entry, checkpoint recall and test diagnosis rendering
+✔ tests/preparation-ui.test.cjs (161.22484ms)
+PASS schedule CSV validation and audit, test diagnosis, monthly calculations
+✔ tests/preparation.test.cjs (204.363463ms)
+PASS count inference, manual override, uncertain-count handling and markdown text
+✔ tests/question-count.test.cjs (137.597529ms)
+✔ actual timed-question wrapper exposes only selected answer, including changes and clearing (8.414709ms)
+✔ actual practice and mistake quiz render selection, correct and incorrect feedback (3.410967ms)
+✔ actual confidence controller updates one pressed state and clears correctly (3.140554ms)
+✔ stylesheet contract excludes choices from global orange rule and loads light-only overrides after mobile styles (2.291865ms)
+✔ Batch 3 only: 108 unique original study blocks, 12 CSAT slots, 13 Sunday notes (7.209906ms)
+✔ Exact daily subject pairings and D1 through D30 dates; no invented topics or old tests (31.523572ms)
+✔ Migration resets old checkpoints once and preserves tests, study hours, execution logs and other goals (5.793892ms)
+✔ Date rollover, independent retry, deletion, invalid dates and optional D2 (18.596117ms)
+✔ Original manual scheduling and consolidation still work (1.280883ms)
+PASS chart rendering, legend, accessible data and subject filtering
+✔ tests/subject-chart-ui.test.cjs (181.180204ms)
+PASS separate subject series, skipped denominator, missing data, filter colors, 15-attempt limit and custom labels
+✔ tests/subject-trends.test.cjs (144.410836ms)
+PASS text form creates review draft with selected metadata and CSAT marks
+✔ tests/text-quiz-ui.test.cjs (129.592107ms)
+PASS pasted combined/separate formats, answers, conflicts, missing questions and validation
+✔ tests/text-quiz.test.cjs (152.433289ms)
+✔ repository-subpath PDF imports and worker URLs (6.765892ms)
+✔ browser shell keeps desktop and mobile layouts and excludes native bridge (0.710332ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2347.195699
+PASS: All 49 JavaScript files parsed by Node
+PASS: 85 HTML paths, 8 CSS asset references, media assets, build identifier
+PASS: Script, stylesheet and vendor checksums
+PASS: 47 existing functional JS modules byte-identical to Grove Motion baseline.
+PASS: original media assets byte-identical.
+PASS: CSS delimiters balanced: css/serenity.css
+PASS: CSS delimiters balanced: css/pastel-glass.css
+PASS: CSS delimiters balanced: css/motion.css
+PASS: required static controls retain unique IDs.
+PASS: GitHub Pages static marker present.
+PENDING: rendered desktop/mobile screenshots, keyboard traversal in real browser, actual device FPS/CPU/memory/Lighthouse, live authenticated sync and GitHub artifact download. Browser executables were unavailable (Chromium launcher references missing binary; installed Playwright has no browser binaries).
+PASS: static palette text contrast #111111 on #F7F3EF: 17.10:1
+PASS: static palette text contrast #666666 on #F7F3EF: 5.20:1
+PASS: static palette text contrast #111111 on #FFE59A: 15.22:1
+PASS: static palette text contrast #111111 on #EFB5C1: 10.84:1
+PASS: static palette text contrast #111111 on #B7E1D1: 13.22:1
+PASS: static palette text contrast #111111 on #A9D3EF: 11.92:1
+Contrast check applies to flat token pairs, not composited glass, individual charts or full rendered accessibility.

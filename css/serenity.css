@@ -1,0 +1,247 @@
+/* MistakeLab Pastel Glass. The previous forest palette is replaced, not stacked.
+   All workspace theme overrides are scoped to light mode. */
+html[data-ml-theme=light] {background:#F7F3EF;color-scheme:light}
+@layer pastel {
+  html[data-ml-theme=light] body:not(.dark) {
+    --pastel-black:#111111;--pastel-white:#F7F3EF;--pastel-yellow:#FFE59A;
+    --pastel-pink:#EFB5C1;--pastel-mint:#B7E1D1;--pastel-blue:#A9D3EF;
+    --bg:var(--pastel-white);--ink:var(--pastel-black);--text:var(--ink);
+    --card:#fff;--muted:#666666;--sidebar:var(--pastel-white);--border:#DFDAD5;
+    --accent:var(--pastel-black);--control:#F3F0EC;--soft:var(--pastel-yellow);
+    --green:#23574C;--tint:var(--pastel-blue);--on:#fff;
+    --pastel-glass:rgba(255,255,255,.55);--glass-line:rgba(255,255,255,.92);
+    --glass-shadow:0 7px 18px #1111110A,0 1px 2px #11111109,inset 0 1px 1px #fff;
+    background:var(--bg)!important;color:var(--ink)!important;accent-color:var(--ink);
+  }
+
+  /* Warm, quiet canvas and frosted chrome. */
+  html[data-ml-theme=light] body:not(.dark) :is(main,#m-home,#m-library,#cloudGate) {
+    background:var(--bg)!important;color:var(--ink)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #nav {
+    background:linear-gradient(160deg,#FFFFFFD9,#F7F3EFBD 50%,#A9D3EF33)!important;
+    border-right:1px solid #FFFFFF!important;
+    box-shadow:7px 0 30px #11111108!important;
+    backdrop-filter:blur(20px) saturate(125%)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(125%)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #workspace-toolbar,
+  html[data-ml-theme=light] body:not(.dark) :is(#m-head,#m-dock,.ml33-top) {
+    color:var(--ink)!important;background:linear-gradient(135deg,#F7F3EFC9,var(--pastel-glass))!important;
+    border-color:var(--glass-line)!important;box-shadow:0 5px 24px #11111108,inset 0 1px #FFFFFF!important;
+    backdrop-filter:blur(20px) saturate(135%)!important;-webkit-backdrop-filter:blur(20px) saturate(135%)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #m-frame {background:transparent!important}
+  html[data-ml-theme=light] body:not(.dark) :is(#nav,.wn-toolbar) button {
+    background:transparent!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:none!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(#nav,.wn-toolbar) button:hover {background:#FFFFFFC9!important}
+  html[data-ml-theme=light] body:not(.dark) #nav button.active {
+    background:var(--pastel-yellow)!important;color:var(--ink)!important;border-radius:13px!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #m-dock [aria-current=page] {
+    color:var(--ink)!important;background:var(--pastel-yellow)!important;border-radius:17px!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.wn-brand,.wn-dot,.wn-location,.wn-group-toggle,footer) {color:var(--ink)!important}
+
+  /* Stable card system: mostly neutral surfaces, accents distributed by purpose. */
+  html[data-ml-theme=light] body:not(.dark) :is(.panel,.metric,.sr-card,.sr-task,.d47-card,.hours-card,.dp-panel,.dp-overview,.st-card,.p48-card,.ex-metric,.ex-card,.ex-row,.ml30-folder,.ml30-test,.ml30-test-row,.m-today,.m-find,.m-task,.m-section,.m-reminders,.ml-home-section,.ml33-login-card,#ml26-countdown,#sr-launch) {
+    background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--border)!important;
+    border-radius:22px!important;box-shadow:0 3px 18px #11111106!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.ml-home-welcome,#d47-next,.m-hero) {
+    background:linear-gradient(130deg,#FFFFFF 42%,#FFE59A68)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #ml26-countdown,
+  html[data-ml-theme=light] body:not(.dark) .m-hero {
+    background:linear-gradient(120deg,#FFFFFF 15%,#A9D3EF85)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.ml26-count-right strong,.ml-home-welcome h2 em,.ml33-hero h1 em) {color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) .ml-home-welcome h2 em {text-decoration:underline;text-decoration-color:var(--pastel-yellow);text-decoration-thickness:.16em;text-underline-offset:.11em;text-decoration-skip-ink:none}
+  html[data-ml-theme=light] body:not(.dark) :is(.ml28-quote,#m-quote #ml28-quote) {background:color-mix(in srgb,var(--pastel-pink) 27%,white)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) .ml28-quote-icon {background:var(--pastel-pink)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-target,.d47-budget>div,.dp-stats>*,.p48-grid>div,.sr-intro,.ml30-folder-title,.m-tabs,.ml33-feature-grid article,.m-profile) {background:var(--control)!important;color:var(--ink)!important;border-color:var(--border)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-budget>div,.dp-stats>*,.p48-grid>div):nth-child(4n+1) {background:color-mix(in srgb,var(--pastel-yellow) 50%,white)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-budget>div,.dp-stats>*,.p48-grid>div):nth-child(4n+2) {background:color-mix(in srgb,var(--pastel-blue) 45%,white)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-budget>div,.dp-stats>*,.p48-grid>div):nth-child(4n+3) {background:color-mix(in srgb,var(--pastel-pink) 42%,white)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-budget>div,.dp-stats>*,.p48-grid>div):nth-child(4n+4) {background:color-mix(in srgb,var(--pastel-mint) 44%,white)!important}
+
+  html[data-ml-theme=light] body:not(.dark) :is(h1,h2,h3,h4,label,summary,td,.d47-eyebrow,.dp-kicker,.sr-kicker,.eg-kicker,.ml33-eyebrow,.ml26-eyebrow,.hours-label,.hours-value,.m-cap,.ml28-quote-label,.text-quiz-kicker,.p48-kicker,.st-kicker) {color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(p,small,.muted) {color:var(--muted)!important}
+  html[data-ml-theme=light] body:not(.dark) a {color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,option) {
+    color:var(--ink)!important;background:#FFF!important;border-color:#C9C3BD!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(input[type=checkbox],input[type=radio],input[type=range],progress) {accent-color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) input::placeholder {color:var(--muted);opacity:1}
+  html[data-ml-theme=light] body:not(.dark) :focus-visible {outline:3px solid #245789!important;outline-offset:3px}
+  html[data-ml-theme=light] body:not(.dark) :is(table,th,td,details) {background:var(--card)!important;border-color:var(--border)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) th {background:var(--control)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.dp-row,.d47-row,.sr-line,.ml30-test-info) {border-color:var(--border)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.tag,.ml341-build,.hours-status) {background:var(--pastel-yellow)!important;color:var(--ink)!important;border-color:transparent!important;border-radius:999px!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.bar,.hours-bar,.d47-bar,.dp-progress) {background:#EAE5E0!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.bar i,.d47-bar i,.dp-progress i,.hours-bar i) {background:linear-gradient(90deg,var(--pastel-blue),var(--pastel-yellow))!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home progress::-webkit-progress-value {background:var(--pastel-blue)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home progress::-moz-progress-bar {background:var(--pastel-blue)!important}
+
+  /* Core action controls: preserve icon-only controls, form layout and exam semantics. */
+  html[data-ml-theme=light] body:not(.dark) button:where(:not(.choice,.heat-cell,.d47-day,.ex-day,.m-round,.eg-option,[data-ml46-confidence])) {
+    background:var(--pastel-black)!important;color:white!important;border-color:var(--pastel-black)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(button.alt,.dp-tabs button,.d47-tabs button,.p48-tabs button,.m-tabs button,button.m-pill,button.m-round,.m-time button,.m-find,.m-link,.m-quick button) {
+    background:var(--control)!important;color:var(--ink)!important;border:1px solid var(--border)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) button:where(:not(.choice,.heat-cell,.d47-day,.ex-day)):is(.selected,.on,[aria-pressed=true]) {
+    background:var(--pastel-yellow)!important;color:var(--ink)!important;border-color:var(--ink)!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) button:disabled {opacity:.56;cursor:not-allowed}
+  html[data-ml-theme=light] body:not(.dark) button :is(small,strong,b) {color:inherit!important}
+  html[data-ml-theme=light] body:not(.dark) :is(button.danger,button.bad,.error,.warning) {
+    background:var(--pastel-pink)!important;color:var(--ink)!important;border-color:#B77786!important;
+  }
+
+  /* Pills: a black label surface and a small yellow arrow, rather than dark green. */
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-actions,.d47-tabs,.d47-actions,.dp-actions,.dp-tabs,.actions,.ml30-test-actions,.d47-heading,.dp-heading,#d47-next,#d47-daily,.m-task,.m-row,#ml-pyq-actions,dialog) button:where(:not(.choice,.eg-option,.d47-day,.heat-cell,.m-round,.eg-close,.danger,[aria-label],[hidden])),
+  html[data-ml-theme=light] body:not(.dark) #ml-pyq-converter {
+    --pill-tone:var(--pastel-white);--pill-text:var(--ink);--pill-arrow:var(--pastel-yellow);
+    display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+    flex:0 0 auto!important;width:fit-content!important;max-width:100%!important;min-height:44px!important;
+    padding:5px 7px 5px 15px!important;border:1px solid #C9C3BD!important;border-radius:999px!important;
+    background:linear-gradient(150deg,#FFFFFFB8 0%,transparent 48%),var(--pill-tone)!important;color:var(--pill-text)!important;
+    box-shadow:var(--glass-shadow)!important;font:700 14px/1.25 MistakeManrope,system-ui,sans-serif!important;
+    overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;text-decoration:none!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-actions,.d47-tabs,.d47-actions,.dp-actions,.dp-tabs,.actions,.ml30-test-actions,.d47-heading,.dp-heading,#d47-next,#d47-daily,.m-task,.m-row,#ml-pyq-actions,dialog) button:where(:not(.choice,.eg-option,.d47-day,.heat-cell,.m-round,.eg-close,.danger,[aria-label],[hidden]))::after,
+  html[data-ml-theme=light] body:not(.dark) #ml-pyq-converter::after {
+    content:'›';display:grid!important;place-items:center!important;flex:0 0 29px!important;width:29px!important;height:29px!important;
+    background:var(--pill-arrow)!important;color:var(--ink)!important;border-radius:50%!important;font:22px/1 system-ui!important;
+    box-shadow:inset 0 1px #FFFFFFC0;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.ml-home-welcome .ml-home-primary,.d47-tabs button[aria-pressed=true],.dp-tabs button[aria-pressed=true],button[data-d47=study]) {
+    --pill-tone:var(--pastel-black)!important;--pill-text:white!important;--pill-arrow:var(--pastel-yellow)!important;
+    background:linear-gradient(165deg,#393939,#111111 65%)!important;color:white!important;border-color:#111111!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-tabs,.dp-tabs) button[aria-pressed=true]::after {content:'✓';font-size:15px!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.d47-actions button[data-d47=tick],.hours-actions button[data-hours=history]) {--pill-tone:var(--pastel-mint)!important}
+  html[data-ml-theme=light] body:not(.dark) .d47-actions button[data-d47=tick]::after {content:'✓';font-size:16px!important;--pill-arrow:var(--pastel-mint)!important}
+  html[data-ml-theme=light] body:not(.dark) .hours-actions button[data-hours=log] {--pill-tone:var(--pastel-yellow)!important}
+  html[data-ml-theme=light] body:not(.dark) .hours-actions button[data-hours=log]::after {content:'+';font-size:21px!important}
+  html[data-ml-theme=light] body:not(.dark) .hours-actions button[data-hours=goal] {--pill-tone:var(--pastel-blue)!important}
+  html[data-ml-theme=light] body:not(.dark) #ml-pyq-converter {--pill-tone:var(--pastel-blue)!important}
+  html[data-ml-theme=light] body:not(.dark) .start-light[hidden] {display:inline!important}
+  html[data-ml-theme=light] body:not(.dark) button[data-d47=study] .start-original {display:none!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-actions,.d47-tabs,.d47-actions,.dp-actions,.dp-tabs,#d47-daily>p:last-child) {
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #d47-daily .d47-row {display:grid!important;grid-template-columns:minmax(0,1fr);align-items:start!important;gap:12px;padding:15px 0}
+  html[data-ml-theme=light] body:not(.dark) #d47-daily .d47-actions {width:auto!important;justify-content:flex-start!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-daily .d47-row strong {font:500 15px/1.65 MistakeManrope,system-ui,sans-serif!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-daily .d47-row small:first-child {font-weight:700;margin-bottom:5px}
+  html[data-ml-theme=light] body:not(.dark) #d47-next .d47-eyebrow {display:block}
+  html[data-ml-theme=light] body:not(.dark) .m-task button[data-d47=study] .start-light {border:0;width:auto;height:auto}
+
+  /* Quiz answer state priority is deliberately explicit. Blue is selection,
+     mint is correct, pink is wrong. Never infer correctness from selection. */
+  html[data-ml-theme=light] body:not(.dark) button.choice:not(.selected,.good,.bad) {
+    background:var(--pastel-white)!important;color:var(--ink)!important;border:1px solid #B7B1AC!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(button.choice.selected:not(.good,.bad),#exam .ml46-options button[aria-pressed=true]) {
+    background:var(--pastel-blue)!important;color:var(--ink)!important;border:2px solid #245789!important;
+    box-shadow:0 0 0 1px #245789!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) button.choice.good,
+  html[data-ml-theme=light] body:not(.dark) .ml26-option-correct {background:var(--pastel-mint)!important;color:var(--ink)!important;border-color:#387567!important}
+  html[data-ml-theme=light] body:not(.dark) button.choice.bad,
+  html[data-ml-theme=light] body:not(.dark) .ml26-option-wrong {background:var(--pastel-pink)!important;color:var(--ink)!important;border-color:#AF5366!important}
+  html[data-ml-theme=light] body:not(.dark) #exam .ml46-options button[aria-pressed=false] {background:var(--pastel-white)!important;color:var(--ink)!important;border-color:#B7B1AC!important}
+  html[data-ml-theme=light] body:not(.dark) #exam .palette button:not(.alt) {background:var(--pastel-blue)!important;color:var(--ink)!important;border-color:#245789!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.eg-option:has(input:checked),.eg-saved-row.is-current,.sr-week button.sr-on) {background:var(--pastel-blue)!important;color:var(--ink)!important;border-color:#245789!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.eg-option,.eg-saved-row,.wn-search) {background:#fff!important;color:var(--ink)!important;border-color:var(--border)!important}
+  html[data-ml-theme=light] body:not(.dark) .eg-monogram {background:var(--pastel-yellow)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.eg-submit,.eg-close,.eg-state) {color:var(--ink)!important;background:var(--pastel-yellow)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.dp-status.done,.hours-status.achieved,.ex-badge.green,.ex-badge.lime,.ex-day.green,.ex-day.lime,.sr-done,.sr-path>div:has(.sr-ok)) {background:var(--pastel-mint)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.ex-badge.amber,.ex-day.amber) {background:var(--pastel-yellow)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.dp-status.late,.ex-badge.red,.ex-day.red) {background:var(--pastel-pink)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(#spaced,#sr-modal,#sr-launch) {--good:#23574C;--good-bg:var(--pastel-mint)}
+  html[data-ml-theme=light] body:not(.dark) #spaced .sr-week button:not(.sr-on) {background:var(--control)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) .st-ring {background:conic-gradient(var(--pastel-blue) var(--progress),var(--control) 0)!important}
+  html[data-ml-theme=light] body:not(.dark) .st-chart i {background:var(--pastel-blue)!important}
+
+  /* Calendar day summaries and exact topics from the existing revision plan. */
+  html[data-ml-theme=light] body:not(.dark) #d47-insights .d47-heat {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;align-items:stretch}
+  html[data-ml-theme=light] body:not(.dark) #d47-insights :is(.old-key,.d47-day>b,.d47-day>small) {display:none!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-insights :is(.agenda,.agenda-note) {display:block!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-insights button.d47-day {
+    display:block!important;height:auto!important;white-space:normal!important;align-content:start;text-align:left;padding:14px!important;
+    background:var(--pastel-white)!important;color:var(--ink)!important;border:1px solid var(--border)!important;border-top:4px solid var(--pastel-mint)!important;border-radius:16px!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) #d47-insights button.d47-day.amber {border-top-color:var(--pastel-yellow)!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-insights button.d47-day.red {border-top-color:var(--pastel-pink)!important;background:#FFF0F3!important}
+  html[data-ml-theme=light] body:not(.dark) #d47-insights button.d47-day:hover {outline:2px solid var(--ink)}
+  html[data-ml-theme=light] body:not(.dark) .agenda :is(small,b,strong) {display:block;line-height:1.5}
+  html[data-ml-theme=light] body:not(.dark) .agenda-line {display:block;margin:9px 0;padding-top:8px;border-top:1px solid var(--border);font-size:13px}
+  html[data-ml-theme=light] body:not(.dark) .agenda-line span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;color:var(--muted)}
+  html[data-ml-theme=light] body:not(.dark) #dashboard .heat-cell {background:var(--control)!important;color:var(--ink)!important;border:1px solid var(--border)!important}
+  html[data-ml-theme=light] body:not(.dark) #dashboard .heat-cell[data-level=weak] {background:var(--pastel-pink)!important}
+  html[data-ml-theme=light] body:not(.dark) #dashboard .heat-cell[data-level=mid] {background:var(--pastel-yellow)!important}
+  html[data-ml-theme=light] body:not(.dark) #dashboard .heat-cell[data-level=strong] {background:var(--pastel-mint)!important}
+  html[data-ml-theme=light] body:not(.dark) #dashboard .heat-cell :is(span,small,strong) {color:var(--ink)!important}
+
+  /* Focus-panel-inspired weekly tracker: real dates, click-through and study totals. */
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week) {
+    display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(3px,.6vw,10px)!important;
+    padding:12px!important;border-radius:26px!important;overflow:visible!important;
+    background:linear-gradient(135deg,#A9D3EF55 0%,#FFFFFF99 43%,#EFB5C13D 100%)!important;
+    border:1px solid #FFFFFF!important;box-shadow:inset 0 0 0 1px #11111108,inset 0 2px 2px #FFFFFF,0 7px 24px #1111110B!important;
+    backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filter:blur(12px) saturate(115%);
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button {
+    position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+    gap:5px!important;min-width:0!important;width:100%!important;height:82px!important;padding:4px 1px!important;border-radius:24px!important;
+    background:linear-gradient(155deg,#FFFFFFEA,#FFFFFF73)!important;color:var(--ink)!important;border:1px solid #FFFFFFE0!important;
+    box-shadow:inset 0 1px 1px white,0 3px 8px #1111110C!important;font:650 12px/1.2 MistakeManrope,system-ui,sans-serif!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button:is(.current,.now) {
+    background:linear-gradient(160deg,#FFF5D6,var(--pastel-yellow))!important;border-color:#11111199!important;box-shadow:0 4px 13px #E4BF5880,inset 0 1px 2px white!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button.hit:not(.current,.now) {background:linear-gradient(155deg,#FFF,var(--pastel-mint))!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button :is(strong,b) {
+    order:-1;display:grid!important;place-items:center!important;width:31px;height:31px;border-radius:50%!important;
+    background:#FFFFFFA8!important;color:var(--ink)!important;font-size:16px!important;box-shadow:inset 0 1px 1px white;
+  }
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button:is(.current,.now) strong {
+    color:white!important;background:var(--pastel-black)!important;box-shadow:none;
+  }
+  html[data-ml-theme=light] body:not(.dark) .hours-week>button small {font-size:10px!important;white-space:nowrap!important;color:inherit!important}
+  html[data-ml-theme=light] body:not(.dark) #daily-hours .hours-week>div {display:none!important}
+  html[data-ml-theme=light] body:not(.dark) #daily-hours {background:linear-gradient(145deg,#FFF 50%,#A9D3EF28)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.hours-top h2,.d47-heading h2,.m-row h2) {font-weight:650!important;letter-spacing:-.04em!important;line-height:1.2!important}
+
+  /* Modals & public landing, without replacing authentication or other functionality. */
+  html[data-ml-theme=light] body:not(.dark) dialog {
+    background:#F7F3EFF5!important;color:var(--ink)!important;border:1px solid #FFFFFF!important;
+    border-radius:26px!important;box-shadow:0 24px 70px #11111130,inset 0 1px white!important;
+  }
+  html[data-ml-theme=light] body:not(.dark) dialog::backdrop {background:#11111148!important;backdrop-filter:blur(5px)}
+  html[data-ml-theme=light] body:not(.dark) :is(.ml33-public,.ml33-login-layout,.m-intro) {background:var(--bg)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) #cloudGate .m-cover {background:var(--pastel-blue)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(.ml33-motion,.ml33-feature-grid article) {border-radius:26px!important}
+  html[data-ml-theme=light] body:not(.dark) .ml33-feature-grid article:nth-child(1) {background:var(--pastel-yellow)!important}
+  html[data-ml-theme=light] body:not(.dark) .ml33-feature-grid article:nth-child(2) {background:var(--pastel-pink)!important}
+  html[data-ml-theme=light] body:not(.dark) .ml33-feature-grid article:nth-child(3) {background:var(--pastel-blue)!important}
+  html[data-ml-theme=light] body:not(.dark) :is(#cloudGate .ml33-cta,#cloudGate .m-enter) {background:var(--ink)!important;color:white!important;border-radius:999px!important}
+  html[data-ml-theme=light] body:not(.dark) :is(#cloudGate .ml33-link,#cloudGate .ml33-outline,#cloudGate .m-guest) {background:transparent!important;color:var(--ink)!important;border-color:var(--border)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home .m-quick button {border:0!important;background:transparent!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home .m-quick button span {background:var(--pastel-yellow)!important;color:var(--ink)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home .m-quick button:nth-child(2) span {background:var(--pastel-pink)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home .m-quick button:nth-child(3) span {background:var(--pastel-mint)!important}
+  html[data-ml-theme=light] body:not(.dark) #m-home .m-quick button:nth-child(4) span {background:var(--pastel-blue)!important}
+  @media(max-width:800px) {
+    html[data-ml-theme=light] body:not(.dark) #m-home .m-task {display:grid!important;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:8px;padding:12px!important}
+    html[data-ml-theme=light] body:not(.dark) #m-home .m-task button[data-d47=study] {grid-column:2;justify-self:start}
+    html[data-ml-theme=light] body:not(.dark) #m-home .m-task button[data-d47=tick] {padding:3px!important;border:0!important;background:transparent!important;color:var(--ink)!important}
+    html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week) {padding:6px!important;gap:4px!important;border-radius:20px!important}
+    html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button {height:66px!important;border-radius:19px!important}
+    html[data-ml-theme=light] body:not(.dark) :is(.hours-week,.m-week)>button strong {width:27px;height:27px;font-size:14px!important}
+  }
+}

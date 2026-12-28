@@ -1,0 +1,60 @@
+PASS: All 46 JavaScript files parsed by Node
+PASS: 78 HTML paths, 8 CSS asset references, media assets, build identifier
+PASS: Script, stylesheet and vendor checksums
+PASS dashboard rendering, date details, individual review move and weekly summary
+✔ tests/dashboard-ui.test.cjs (798.240835ms)
+PASS dashboard calculations, confidence weighting, backlog dates, weekly counts, study target and individual rescheduling
+✔ tests/dashboard.test.cjs (551.044054ms)
+✔ fresh exam setup and legacy UPSC records retain existing date without migration (70.301593ms)
+✔ JEE/NEET/CAT profiles and calendar validation (4.677944ms)
+✔ custom exam countdown, cutoff and checkpoints follow editable date; no UPSC scheduled tests (7.248809ms)
+✔ WebView compatibility restores missing methods and preserves Blob attachments (6.680991ms)
+✔ Complete exact Batch 3 master data reaches execution and dashboard (67.572876ms)
+PASS first question recovery with numbered statements and repeated cover notice
+✔ tests/first-question-recovery.test.cjs (508.980874ms)
+✔ real library plus Strategy Lab wrapper renders populated synced library and preserves records (55.230818ms)
+✔ re-enter Tests after changing the active workspace and receiving synchronized attempts (25.081961ms)
+✔ filtering after strategy wrapper loads keeps settings, controls, and correct attempt counts (39.766264ms)
+✔ direct card call without index is backward-compatible, including missing legacy attempts (36.021573ms)
+✔ empty workspace remains a proper library view and not an exception (8.016502ms)
+✔ large populated library renders through decorated cards with correct counts (2757.317511ms)
+✔ legacy UPSC preserved in full; JEE, NEET and CAT start empty and each retains separate test, revision, hours and notes (49.043429ms)
+✔ fresh account gets only chosen goal; editing a saved goal date retains all records (21.841459ms)
+✔ reset only clears selected goal; archived PDFs are retained and mapped for cloud serialization (1.840536ms)
+✔ malformed and duplicate nested records rejected without modifying previous workspace (9.874074ms)
+✔ cloud payload UPSC compatibility view does not lose current goal or saved tests (1.102717ms)
+PASS pasted key application resets verification and clears conflicting answers
+✔ tests/paste-answer-key.test.cjs (676.720736ms)
+PASS preparation tabs, CSAT entry, checkpoint recall and test diagnosis rendering
+✔ tests/preparation-ui.test.cjs (1085.11462ms)
+PASS schedule CSV validation and audit, test diagnosis, monthly calculations
+✔ tests/preparation.test.cjs (616.323765ms)
+PASS count inference, manual override, uncertain-count handling and markdown text
+✔ tests/question-count.test.cjs (1032.394922ms)
+✔ actual timed-question wrapper exposes only selected answer, including changes and clearing (46.885492ms)
+✔ actual practice and mistake quiz render selection, correct and incorrect feedback (29.408201ms)
+✔ actual confidence controller updates one pressed state and clears correctly (16.142595ms)
+✔ stylesheet contract excludes choices from global orange rule and loads light-only overrides after mobile styles (2.817068ms)
+✔ Batch 3 only: 108 unique original study blocks, 12 CSAT slots, 13 Sunday notes (7.438109ms)
+✔ Exact daily subject pairings and D1 through D30 dates; no invented topics or old tests (96.278536ms)
+✔ Migration resets old checkpoints once and preserves tests, study hours, execution logs and other goals (12.401854ms)
+✔ Date rollover, independent retry, deletion, invalid dates and optional D2 (67.970914ms)
+✔ Original manual scheduling and consolidation still work (4.864379ms)
+PASS chart rendering, legend, accessible data and subject filtering
+✔ tests/subject-chart-ui.test.cjs (755.930211ms)
+PASS separate subject series, skipped denominator, missing data, filter colors, 15-attempt limit and custom labels
+✔ tests/subject-trends.test.cjs (773.988434ms)
+PASS text form creates review draft with selected metadata and CSAT marks
+✔ tests/text-quiz-ui.test.cjs (857.033268ms)
+PASS pasted combined/separate formats, answers, conflicts, missing questions and validation
+✔ tests/text-quiz.test.cjs (759.588431ms)
+✔ repository-subpath PDF imports and worker URLs (27.419901ms)
+✔ browser shell keeps desktop and mobile layouts and excludes native bridge (0.59644ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4043.165348
