@@ -83,3 +83,6 @@ body.dark :is(#spaced,#sr-modal,#sr-launch){--good:#a3dbb2;--good-bg:#183826}
 }
 
 #spaced [hidden],#sr-modal [hidden]{display:none!important}
+
+/* Verbatim Batch 3 syllabus: wrap the full text, never truncate. */
+.sr-task-text>span,.sr-topic .sr-between>div{min-width:0;overflow-wrap:anywhere} .sr-task-text strong,.sr-topic strong{white-space:pre-line;overflow-wrap:anywhere}

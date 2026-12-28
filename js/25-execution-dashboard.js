@@ -15,7 +15,7 @@ const label=(k,v)=>'<div class="ex-metric"><small>'+e(k)+'</small><strong>'+e(v)
 const button=(a,t,k='')=>'<button type="button" class="alt" data-ex="'+a+'" data-key="'+e(k)+'">'+e(t)+'</button>';
 const dateNow=()=>today();
 const status=(t,s)=>t.done?'Completed':s.statuses[t.key]==='Partial'?'Partial':t.date!==t.original?'Rescheduled':'Pending';
-const testOn=d=>typeof isUpscGoal==='function'&&!isUpscGoal()?[]:PNP35.topics.filter(t=>t.batch===d).map(t=>'PNP Test '+t.test+' · '+t.subject);
+const testOn=d=>typeof isUpscGoal==='function'&&!isUpscGoal()?[]:PNP35.topics.filter(t=>t.date===d).flatMap(t=>t.title.split('\n').filter(x=>/^(?:FLT|CSAT Test) - /.test(x)));
 function loadStats(s){
  const rows=s.logs.slice();
  // Include existing completed test questions in topic performance.
@@ -53,7 +53,7 @@ function draw(){
  html+='<div class="ex-grid">'+label('Topics',p?p.rows.length:0)+label('Study checkpoints',total.length)+label('Overdue',pending.length)+label('Practice accuracy',scored?pct(correct,scored).toFixed(1)+'%':'—')+'</div>';
  html+='<div class="ex-tabs">'+['day','performance','mistakes','weekly','final'].map((m,i)=>button('view',['Daily plan','Performance','Mistake types','Sunday review','Final 30 days'][i],m)).join('')+'</div>';
  if(!p)html+='<p>Set up your plan in Spaced revision first. '+button('plan','Open spaced revision')+'</p>';
- if((typeof isUpscGoal==='undefined'||isUpscGoal())&&!p?.master)html+='<div class="ex-card"><h3>Integrated master schedule</h3><p>Polity restarts on 22 December, Economy E1–E12 restarts in pairs, and E13 keeps its 21 December start.</p>'+button('master','Use master schedule')+'</div>';
+ if((typeof isUpscGoal==='undefined'||isUpscGoal())&&!p?.master)html+='<div class="ex-card"><h3>Batch 3 schedule</h3><p>Load the original dates and complete syllabus text from the supplied PDF.</p>'+button('master','Use master schedule')+'</div>';
  if(mode==='day'){
   html+='<div class="ex-card"><div class="ex-head"><h3>Daily execution</h3><input aria-label="Selected date" id="ex-date" type="date" value="'+e(selected)+'"></div>';
   html+='<p><span class="ex-badge '+w.band+'">'+({green:'Manageable',amber:'Moderate',red:'Overloaded'}[w.band])+'</span> Estimated demand '+(w.demand/60).toFixed(1)+'h · '+((Number(data.hours41?.goal)||660)/60)+'h target</p>';

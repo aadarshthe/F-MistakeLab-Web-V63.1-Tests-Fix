@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 16738,
-  "index_sha256": "15d347838558af3f4272ea630a78d51d95493c6906ac4ea76c9f95aababf6dee",
+  "index_size": 16808,
+  "index_sha256": "af79f1639b4cafd836ff7b6f4e3f91b657d13aca077066b16b5c53d2d6c59380",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -117,8 +117,8 @@
     },
     {
       "name": "spaced-revision.css",
-      "bytes": 5874,
-      "sha256": "455cf7316207fce16b2c7e59c4b64601d2fc23b44e6cc589a068cbfc8e322f38"
+      "bytes": 6108,
+      "sha256": "af23fd7568951c3afc712d99e7343bc4191bbb35366caf30c96abe4b27f88d84"
     },
     {
       "name": "study-tools.css",
@@ -164,8 +164,8 @@
     },
     {
       "name": "02-app-core.js",
-      "bytes": 12274,
-      "sha256": "73070dc8d62bad417b1c62125fb8a52cb638b168b510d70eca65700134dba1ee"
+      "bytes": 12458,
+      "sha256": "ff1970c04ad4dfef85a780179b2568c54801d2f88f5faa1bbe93ba911f34d5e4"
     },
     {
       "name": "03-exam-and-reports.js",
@@ -209,8 +209,8 @@
     },
     {
       "name": "11-supabase-data-sync.js",
-      "bytes": 23194,
-      "sha256": "bf088f3a13a092def43a56303c03cb4bb35864f0d7bef27ca9cf54bb753c1f98"
+      "bytes": 23977,
+      "sha256": "e0b213687d282cf36ca46e555e675e8ce4e7397da5f4b9446e5050bd234ed2c8"
     },
     {
       "name": "12-scanned-pdf-support.js",
@@ -254,13 +254,13 @@
     },
     {
       "name": "20-pnp-calendar.js",
-      "bytes": 16363,
-      "sha256": "3a3980993dc93c84deda90982aaab044e08ec19b9c89f83d4591bb7a93c10a69"
+      "bytes": 101921,
+      "sha256": "2db19feef1b926079b3b7d270c9927e3883bb2dd395e909c8f45abb1a2f9a366"
     },
     {
       "name": "21-revision-engine.js",
-      "bytes": 7316,
-      "sha256": "06bd89037b1b359467c1f4e6ca70a5592266f40fbaaccd7410307d98fb70d3dd"
+      "bytes": 8129,
+      "sha256": "13bb50c5077ab03fe3cf07cce56b0f39d1f54ee245e88a8df85be9bbba22e23f"
     },
     {
       "name": "22-upsc-prompts.js",
@@ -269,18 +269,18 @@
     },
     {
       "name": "23-spaced-revision.js",
-      "bytes": 25862,
-      "sha256": "08700ebeeb1e9f52b1f6948186f7ef4ed5ead8fd484b38c2dc2e646c4d9de278"
+      "bytes": 24805,
+      "sha256": "9ac83f0409943e9da21ae7c76da88779d9a8c2c01757fbeaad1dcfbbd1e55aef"
     },
     {
       "name": "24-master-schedule.js",
-      "bytes": 11981,
-      "sha256": "d0ca5ca6959d8ce64a917eab7367288ee45d94c2665265b43f2d7ca36b647de3"
+      "bytes": 173,
+      "sha256": "01e40579307d2b10519ac15145a78a2a18785f0af9348733e4e0daf01634bc2b"
     },
     {
       "name": "25-execution-dashboard.js",
-      "bytes": 16816,
-      "sha256": "938656505635c9fc21518947e838df911b0f9c0efd73cfead28d6025779c9571"
+      "bytes": 16805,
+      "sha256": "95c29544e614962fe568a1ab11ec61f64affccb3b406b271e2433d065aa97f45"
     },
     {
       "name": "26-custom-topics.js",
@@ -289,8 +289,8 @@
     },
     {
       "name": "27-daily-planner.js",
-      "bytes": 5797,
-      "sha256": "ac65d833adc000a6fac85865918fb9d4c64a8673edba68a75f0028c528431fd4"
+      "bytes": 6148,
+      "sha256": "d51150eba7cda5789340cc5e5c0ea20f4813980a020ea98010853c5adf42c2dc"
     },
     {
       "name": "28-study-tools.js",
@@ -319,8 +319,8 @@
     },
     {
       "name": "33-dashboard-model.js",
-      "bytes": 5197,
-      "sha256": "2ffcdc7b832bf18b5edd82e13e6d024f45f0a68a807aadddebf1da2d35c7c458"
+      "bytes": 5238,
+      "sha256": "a35ed409ddcf298a226870c72251e12b89a616b8eb791949867ef1b23db75442"
     },
     {
       "name": "34-dashboard-execution.js",

@@ -15,22 +15,23 @@ function all(){
  return p.rows.map(r=>({...r,first:tasks.get(r.id+'-1'),checks:S.days(p).map(n=>tasks.get(r.id+'-'+n)).filter(Boolean)})).sort((a,b)=>a.day.localeCompare(b.day));
 }
 function draw(){
- const p=plan(),rows=all(),now=day(),yesterday=S.plus(now,-1);
+ const p=plan(),rows=all(),now=day(),yesterday=S.plus(now,-1),tomorrow=S.plus(now,1);
  const completed=rows.filter(r=>r.first?.done).length;
  const today=rows.filter(r=>r.day===now),prev=rows.filter(r=>r.day===yesterday);
  const remaining=rows.filter(r=>!r.first?.done);
- const selected=view==='today'?today:view==='yesterday'?prev:remaining;
+ const next=rows.filter(r=>r.day===tomorrow);const selected=view==='today'?today:view==='yesterday'?prev:view==='tomorrow'?next:remaining;
  const due=p?S.list(p).filter(t=>t.stage>1&&t.date===now&&!t.done):[];
  const overdue=p?S.list(p).filter(t=>t.stage>1&&t.date<now&&!t.done):[];
  const count=rows.length,percent=count?Math.round(100*completed/count):0;
- const cards=[['today','Today',today.length],['yesterday','Yesterday',prev.length],['remaining','Remaining topics',remaining.length]];
+ const cards=[['today','Today',today.length],['yesterday','Yesterday',prev.length],['tomorrow','Tomorrow',next.length],['remaining','Remaining topics',remaining.length]];
  root.innerHTML=`
  <div class="dp-heading"><div><span class="dp-kicker">${esc(currentExamGoal().title)} · STUDY WORKSPACE</span><h2>Daily planner</h2><p>${dateLabel(now)} · Your study schedule</p></div>
  <button type="button" data-dp="add">+ Add my topics</button></div>
  <div class="dp-overview"><div><span class="dp-kicker">First study progress</span><strong>${completed} / ${count} topics</strong><div class="dp-progress"><i style="width:${percent}%"></i></div></div><b>${percent}%</b></div>
  <div class="dp-stats"><div><small>Today’s topics</small><strong>${today.length}</strong></div><div><small>Reviews due today</small><strong>${due.length}</strong></div><div><small>Overdue reviews</small><strong>${overdue.length}</strong></div></div>
  <div class="dp-tabs">${cards.map(([id,name,n])=>`<button type="button" data-dp="view" data-key="${id}" aria-pressed="${view===id}"><strong>${name}</strong><span>${n} topics</span></button>`).join('')}</div>
- <div class="dp-panel"><div class="dp-panel-head"><div><span class="dp-kicker">TOPIC LIST</span><h3>${view==='today'?'Today’s study':view==='yesterday'?'Yesterday’s study':'Remaining first studies'}</h3></div><small>${view==='remaining'?'All dates':dateLabel(view==='today'?now:yesterday)}</small></div>
+ <div class="dp-panel"><div class="dp-panel-head"><div><span class="dp-kicker">TOPIC LIST</span><h3>${view==='today'?'Today’s study':view==='yesterday'?'Yesterday’s study':view==='tomorrow'?'Tomorrow’s study':'Remaining first studies'}</h3></div><small>${view==='remaining'?'All dates':dateLabel(view==='today'?now:view==='tomorrow'?tomorrow:yesterday)}</small></div>
+ ${(view==='remaining'?[]:S.sourceNotes(view==='yesterday'?yesterday:view==='tomorrow'?tomorrow:now,p)).map(n=>`<p class="dp-kicker">${esc(n)}</p>`).join('')}
  ${selected.map(r=>`<article class="dp-row"><div><span class="dp-kicker">${esc(r.subject)} · ${dateLabel(r.day)}</span><h4>${esc(r.title)}</h4><small>${r.checks.filter(t=>t.done).length} / ${r.checks.length} revision checkpoints</small></div>
  <div class="dp-actions"><span class="dp-status ${r.first?.done?'done':r.day<now?'late':''}">${r.first?.done?'Completed':r.day<now?'Overdue':'Pending'}</span>${btn('open','View cycle',r.id)}${r.first?btn('tick',r.first.done?'Undo D1':'Complete D1',r.id):''}</div></article>`).join('')||'<p>No topics in this view yet.</p>'}
  </div>

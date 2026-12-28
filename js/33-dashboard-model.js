@@ -6,7 +6,7 @@ const Dashboard47 = (() => {
  const plan=d=>d.plan35&&Array.isArray(d.plan35.rows)?d.plan35:null;
  const tasks=d=>plan(d)?S.list(plan(d)):[];
  const studyMinutes=(d,date)=>(d.hours41?.manual||[]).filter(x=>x.date===date).reduce((n,x)=>n+(Number(x.minutes)||0),0)+(d.tools40?.sessions||[]).filter(x=>x.date===date).reduce((n,x)=>n+(Number(x.seconds)||0)/60,0);
- const testItems=date=>typeof isUpscGoal==='function'&&!isUpscGoal()?[]:PNP35.topics.filter(x=>x.batch===date).map(x=>({title:'PNP Test '+x.test+' · '+x.subject,subject:x.subject,test:x.test}));
+ const testItems=date=>typeof isUpscGoal==='function'&&!isUpscGoal()?[]:PNP35.topics.filter(x=>x.date===date).flatMap(x=>x.title.split('\n').filter(t=>/^(?:FLT|CSAT Test) - /.test(t)).map(title=>({title,subject:x.subject,test:title})));
  const priority=t=>t.stage===1||t.stage===0?1:[2,3,5].includes(t.stage)?2:3;
  const estimated=t=>t.stage===1?150:Number(t.minutes)||0;
  function work(d,date,ts=tasks(d)){

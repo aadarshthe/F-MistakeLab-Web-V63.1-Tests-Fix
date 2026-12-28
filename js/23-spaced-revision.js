@@ -41,16 +41,10 @@
   }
   function intro(){
     if(typeof isUpscGoal==='function'&&!isUpscGoal())return '<div class="sr-card sr-intro"><h2>Build your revision plan</h2><p>Add your own subjects and topics. D1, D3, D5, D7, D15 and D30 are calculated from each start date.</p><button onclick="document.getElementById(\'custom-spaced\').click()">Add my topics</button></div>';
-    return `<div class="sr-card sr-intro">
-      <div class="sr-kicker">PNP 2027 &nbsp; / &nbsp; 21 DEC 2026 – 22 MAY 2027</div>
-      <h2>Two subjects, ten hours a day</h2>
-      <p>Choose the integrated master schedule or the earlier revision plan. Each new topic gets its own recall dates. The batch test date stays visible alongside your study date.</p>
-      <div class="sr-path">${[1,3,5,7,15,30].map(n=>`<div><b>D${n}</b>${short(S.plus(S.start,n-1))}</div>`).join('')}</div>
-      <label>Second study block<select id="sr-seed"><option value="master">Integrated master schedule · 22 Dec · 108 topics</option><option value="both">Polity P1 · Catch up on 30 earlier topics (108 total)</option><option value="remaining">CSAT practice · Start with the 78 remaining topics</option></select></label>
-      <p class="sr-sub">The integrated plan starts Polity and Economy on 22 December. The earlier plan uses its original catch-up rules. No past work is marked complete.</p>
+    return `<div class="sr-card sr-intro"><div class="sr-kicker">PNP 2027 · BATCH 3</div>
+      <h2>Batch 3 spaced revision</h2><p>28 December 2026 – 28 March 2027. Exact syllabus text from your supplied PDF.</p>
       <label class="sr-inline"><input id="sr-extra" type="checkbox"> Add a 5-minute D2 recall to each topic</label>
-      <div class="sr-line">${btn('seed','Start selected plan','','')}${btn('new','Choose my own subjects')}</div>
-    </div>`;
+      <div class="sr-line">${btn('seed','Load Batch 3 schedule','','')}${btn('new','Choose my own subjects')}</div></div>`;
   }
   function taskRow(t,i){
     const r=catalog.get(t.id);
@@ -61,7 +55,7 @@
       <label class="sr-task-text">${check(t,t.subject+' '+badge+' '+t.title)}
         <span><span class="sr-kicker">${esc(t.subject)} &nbsp; / &nbsp; ${esc(badge)} ${late?' · Due '+short(t.date):''}</span>
         <strong>${esc(t.title)}</strong>
-        <span class="sr-sub">${t.stage&&t.id?esc(title):''}${r&&t.stage===1?' · Batch test '+r.test+' on '+short(r.batch):''}${t.original&&t.original!==t.date?' · Moved from '+short(t.original):''}${t.done?' ✓ Completed '+short(t.done):''}</span></span>
+        <span class="sr-sub">${t.stage&&t.id?esc(title):''}${r&&t.stage===1?' · Source: '+short(r.date):''}${t.original&&t.original!==t.date?' · Moved from '+short(t.original):''}${t.done?' ✓ Completed '+short(t.done):''}</span></span>
       </label>
       <div class="sr-actions">${t.minutes?`<b>${time(t.minutes)}</b>`:''}
       ${t.id?btn('study','Study',t.id):''}${t.stage>0?'<button type="button" class="alt" data-p48="checkpoint" data-key="'+esc(t.key)+'">Revision activity</button>':''}
@@ -89,10 +83,11 @@
       <progress value="${counter(items)}" max="${items.length||1}"></progress>
       ${late.length?`<div class="sr-tip">${late.length} unfinished checkpoints from earlier days. ${btn('tab','Catch up','late')}</div>`:''}
       ${over?`<p role="alert">Reviews exceed the 10-hour budget by ${time(over)}. Move a review or a new topic before adding more work.</p>`:''}
+      ${S.sourceNotes(d,p).map(n=>`<p class="sr-sub">${esc(n)}</p>`).join('')}
       ${reserve?'<p>Reserve week · Prioritise the backlog before taking on new material.</p>':''}
       ${weekly?`<p>Sunday mock · ${esc(weekly)}. Leave time for error analysis.</p>`:''}
       ${items.map(taskRow).join('')||'<p>No sessions here. Pick a day within your plan.</p>'}
-      <p class="sr-sub">Main subjects share the time left after short reviews and current affairs. The integrated plan can contain several topics per subject. Reviews can come from earlier subjects. Weekly counts show dated checkpoints only.</p>
+      <p class="sr-sub">Batch 3 dates and subject text follow the supplied PDF. Recall dates are calculated from each original D1. Weekly counts show dated checkpoints only.</p>
     </div>${challenge(p,tasks)}`;
   }
   const angles=[
@@ -123,7 +118,7 @@
     };
     const series=rows.map(r=>{
       const t=catalog.get(r.id),count=S.days(p).filter(n=>p.done[r.id+'-'+n]).length;
-      return `<article class="sr-topic"><div class="sr-between"><div><div class="sr-kicker">${esc(r.subject)} ${t?' / '+t.id+' · Batch test '+t.test+' on '+short(t.batch):''}</div>
+      return `<article class="sr-topic"><div class="sr-between"><div><div class="sr-kicker">${esc(r.subject)} ${t?' / '+short(t.date):''}</div>
       <strong>${esc(r.title)}</strong></div><span class="sr-sub">${count} done</span></div>
       <div class="sr-path">${S.days(p).map(n=>`<div><b>D${n}</b>${cell(r.id+'-'+n,n)}</div>`).join('')}</div>
       <div class="sr-actions">${btn('study','Study',r.id)}${btn('move','Change D1',r.id)}${btn('resetRow','Reset',r.id)}${btn('delete','Delete',r.id,'danger')}</div></article>`;
@@ -136,7 +131,7 @@
     return `<div class="sr-card"><div class="sr-between"><h2>${rows.length} topics</h2>
       <label>Filter by subject<select id="sr-filter">${options(['All subjects',...names],filter)}</select></label></div>
       <p class="sr-sub">D1 is the start. D3 is two calendar days later. A dash skips a date on or after your exam date.</p>
-      <details><summary>Subject consolidation · D45, D60, D90</summary><p>Count 15, 30 and 60 days from the last planned D30 in each subject.</p>${groups}</details>
+      ${p.batch3?'':`<details><summary>Subject consolidation · D45, D60, D90</summary><p>Count 15, 30 and 60 days from the last planned D30 in each subject.</p>${groups}</details>`}
       ${p.mocks?`<details><summary>Grand tests · 4 April to 2 May</summary>${tasks.filter(t=>!t.stage).map(t=>`<div class="sr-sub">${short(t.date)}</div>${taskRow(t)}`).join('')}</details>`:''}
       ${series||'<p>Add a topic to see its dates.</p>'}</div>`;
   }
@@ -169,8 +164,8 @@
   function settings(p){
     return `<div class="sr-card"><h2>Plan settings</h2>
     <label class="sr-inline"><input type="checkbox" id="sr-d2" ${p.extra?'checked':''}> Include optional D2 quick recall (5 minutes)</label>
-    <p>Topic dates follow your Spaced Revision sheet. Short labels summarise the syllabus. Batch test numbers and dates follow PNP order, so some topics differ, especially Economy 17–18 and the History and Environment weeks. Sundays use the revision sheet.</p>
-    <p class="sr-sub">Subject consolidation uses 75 minutes for D45 and D60, and 105 minutes for D90. The last study date is 22 May. Use the weekly buffer to repeat weak areas.</p>
+    <p>Batch 3 uses the exact topic text and original dates from your supplied PDF. No missing CSAT syllabus has been invented.</p>
+    <p class="sr-sub">D1, D3, D5, D7, D15 and D30 are calculated from each source study date. The optional D2 recall remains available.</p>
     <div class="sr-line">${btn('reset','Reset progress')}${btn('erase','Delete plan','','danger')}</div>
     <p class="sr-sub">Reset clears checkmarks and retries. Delete removes the tracker plan so you can start again. Your tests, original revision queue and analytics stay intact.</p></div>`;
   }
@@ -312,7 +307,7 @@
     note='';
     if(act==='tab'){view=key;}
     if(act==='seed'){
-      const next=$('sr-seed').value==='master'?S.master():S.preset($('sr-seed').value==='both',$('sr-extra').checked);
+      const next=S.master();
       if($('sr-extra').checked)next.extra=true;
       selected=next.start;view='day';return commit(next);
     }

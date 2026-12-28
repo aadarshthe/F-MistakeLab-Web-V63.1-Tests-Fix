@@ -1,6 +1,6 @@
 // Date-only arithmetic. A topic's start date counts as Day 1.
 const Study35 = (() => {
-  const start = '2026-12-21', exam = '2027-05-23';
+  const start = PNP35.start, exam = '2027-05-23';
   const isUpsc=()=>typeof isUpscGoal==='undefined'||isUpscGoal();
   const cutoff=()=>typeof currentExamGoal==='function'?currentExamGoal().date:exam;
   const iso = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'});
@@ -38,24 +38,29 @@ const Study35 = (() => {
     p.rows.push({id:t.id,subject:t.subject,title:t.title,day,...(t.custom?{custom:true}:{})});
     p.start=p.start<day?p.start:day;
   }
-  function preset(includeEarlier=true,extra=false) {
-    const p=empty(start,extra);
-    p.mocks=true;
-    for(const t of PNP35.topics.filter(x=>x.date>=start)) insert(p,t,t.date);
-    if(includeEarlier){
-      let cursor=start;
-      for(const t of PNP35.topics.filter(x=>x.date<start)){
-        cursor=nextSlot(p,cursor,t.subject);
-        insert(p,t,cursor);
-        cursor=plus(cursor,1);
-      }
-    }
+  function preset(includeEarlier=true,extra=false) { const p=master();p.extra=extra;return p; }
+  function master() {
+    const p=empty(PNP35.start);p.master=true;p.batch3=true;
+    p.rows=PNP35.topics.map(t=>({id:t.id,subject:t.subject,title:t.title,day:t.date}));
     return p;
   }
-  function master() {
-    const p=empty('2026-12-21');p.mocks=true;p.master=true;
-    p.rows=PNP35.topics.map(t=>({id:t.id,subject:t.subject,title:Master36[t.id].title,day:Master36[t.id].date}));
-    return p;
+  function sourceNotes(date,p) {
+    if(!p?.batch3)return [];
+    return [...PNP35.slots.filter(t=>t.date===date).map(t=>t.subject+' — '+t.title),...(PNP35.weekly[date]?[PNP35.weekly[date]]:[])];
+  }
+  // One-time workspace-local replacement: only the UPSC schedule and its checkpoint state.
+  function installBatch3(account) {
+    if(!account||typeof ExamGoal==='undefined'||ExamGoal.needsSetup(account))return false;
+    let changed=false;
+    for(const w of ExamGoal.all(account)){
+      if(ExamGoal.get(w).id!=='upsc'||w.batch3Schedule2027===true)continue;
+      w.plan35=master();
+      w.batch3Schedule2027=true;
+      if(w.execution36){w.execution36={...w.execution36,statuses:{},checks:Object.fromEntries(Object.entries(w.execution36.checks||{}).filter(([k])=>k.startsWith('analysis-')))};}
+      if(w.prep48)w.prep48={...w.prep48,recalls:{}};
+      changed=true;
+    }
+    return changed;
   }
   const byDay=(a,b)=>a.date.localeCompare(b.date)||a.stage-b.stage;
   function list(p) {
@@ -70,10 +75,10 @@ const Study35 = (() => {
       const last=plus(r.day,29);
       ends.set(r.subject,[last,ends.get(r.subject)||''].sort().pop());
     }
-    for(const [s,end] of ends) for(const n of [45,60,90]){
+    if(!p.batch3)for(const [s,end] of ends) for(const n of [45,60,90]){
       add('subject-'+s+'-'+n,s,steps[n][0],n,plus(end,n-30),steps[n][1]);
     }
-    if(p.mocks&&isUpsc()) grand.forEach((date,i)=> {
+    if(!p.batch3&&p.mocks&&isUpsc()) grand.forEach((date,i)=> {
       if(date<p.start)return;
       ['GS Paper I','CSAT Paper II','Test analysis'].forEach((name,j)=>
         add('grand-'+i+'-'+j,'FLT '+(i+1),name,0,date,120));
@@ -86,18 +91,18 @@ const Study35 = (() => {
     const papers=due.filter(t=>!t.stage);
     const focus=due.filter(t=>t.stage===1);
     const reviews=due.filter(t=>t.stage>1);
-    const weekly=isUpsc()&&p.mocks && PNP35.weekly[date];
-    const reserve=isUpsc()&&date>='2027-03-01'&&date<='2027-03-07';
+    const weekly=!p.batch3&&isUpsc()&&p.mocks && PNP35.weekly[date];
+    const reserve=!p.batch3&&isUpsc()&&date>='2027-03-01'&&date<='2027-03-07';
     const active=date>=p.start && date<cutoff();
     const budget=active?600:0;
     const fixed=total(reviews)+total(papers);
     const spare=Math.max(0,budget-fixed);
-    const daily=Math.min(30,spare);
+    const daily=p.batch3?0:Math.min(30,spare);
     const remaining=spare-daily;
     const ids=[...new Set(focus.map(t=>t.subject))];
     const rotation=['GS','Polity','Economy','Geography','Science & Technology','Modern History','Environment'];
     const ideas=isUpsc()?[rotation[weekday(date)],'CSAT','Current Affairs','GS']:[...currentExamSubjects(),'General practice','Mixed practice'];
-    if(!papers.length && active) {
+    if(!p.batch3&&!papers.length && active) {
       while(focus.length<2){
         const i=focus.length, key='block-'+date+'-'+i;
         const saved=p.blocks[key];
@@ -122,8 +127,7 @@ const Study35 = (() => {
       const key=name+'-'+date;
       if(minutes)extras.push({subject:'Review',title,minutes,key,date,done:p.done[key],block:true});
     }
-    if(!focus.length)extra('buffer',remaining,'Backlog, corrections & rest buffer');
-    extra('brief',daily,isUpsc()?'Current affairs & daily recall':'Daily recall');
+    if(!p.batch3){if(!focus.length)extra('buffer',remaining,'Backlog, corrections & rest buffer');extra('brief',daily,isUpsc()?'Current affairs & daily recall':'Daily recall');}
     return {items:[...alloc,...papers,...reviews,...extras],reviews,weekly,reserve,over:Math.max(0,fixed-budget)};
   }
   function clearKeys(p,keys) {
@@ -142,5 +146,8 @@ const Study35 = (() => {
     while(dates.has(day)){n++;day=plus(day,-1);}
     return n;
   }
-  return {master,get start(){return isUpsc()?start:now()},get exam(){return cutoff()},now,plus,distance,weekday,grand,get subjects(){return isUpsc()?subjects:currentExamSubjects()},steps,days,valid,empty,insert,nextSlot,preset,list,dayPlan,total,clearKeys,remove,streak};
+  return {master,sourceNotes,installBatch3,get start(){return isUpsc()?start:now()},get exam(){return cutoff()},now,plus,distance,weekday,grand,get subjects(){return isUpsc()?subjects:currentExamSubjects()},steps,days,valid,empty,insert,nextSlot,preset,list,dayPlan,total,clearKeys,remove,streak};
 })();
+
+// Called by the existing local/cloud save/load paths, after the revision module is loaded.
+globalThis.mlInstallBatch3 = state => Study35.installBatch3(state);
