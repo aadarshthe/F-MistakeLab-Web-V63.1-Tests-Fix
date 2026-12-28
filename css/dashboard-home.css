@@ -1,0 +1,109 @@
+/* Homepage only; existing themes and other tabs are untouched. */
+#dashboard .ml-home-mobile-motto { font-size: 19px !important; line-height: 1.25; max-width: none; margin: 14px 0 !important; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); text-align: center; }
+@media (min-width: 801px) {
+  #dashboard.ml-home-organized:not(.hide) {
+    display: grid; grid-template-columns: repeat(12,minmax(0,1fr));
+    gap: 16px; align-items: start; min-width: 0;
+
+  }
+  #dashboard.ml-home-organized > * {
+    grid-column: 1 / -1; min-width: 0; margin: 0;
+  }
+  #dashboard.ml-home-organized > .dash-top {
+    display: grid; grid-template-columns: minmax(0,1fr);
+    gap: 16px; align-items: stretch;
+  }
+  #dashboard.ml-home-organized .dash-top > .grid {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 0;
+  }
+  #dashboard.ml-home-organized .dash-top .metric,
+  #dashboard.ml-home-organized > [data-home-role="metrics"] > .metric {
+    padding: 17px; min-width: 0; min-height: 96px; border-radius: 16px;
+  }
+  #dashboard.ml-home-organized > .grid[data-home-role="metrics"] {
+    grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); gap: 12px;
+  }
+  #dashboard.ml-home-organized .metric strong { font-size: clamp(22px,2.1vw,31px); }
+  #dashboard.ml-home-organized .ml-home-welcome {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; min-height: 0; padding: clamp(24px,3.6vw,52px);
+    margin: 0; border: 1px solid var(--border); border-radius: 22px;
+    background: var(--card) !important; color: var(--ink) !important;
+  }
+  #dashboard.ml-home-organized .ml-home-welcome::after { display: none; }
+  #dashboard.ml-home-organized .ml-home-welcome .tag { align-self: center; background: var(--soft); color: var(--accent); letter-spacing: .06em; }
+  #dashboard.ml-home-organized .ml-home-welcome h2 {
+    font-family: inherit; font-size: clamp(32px,4.3vw,64px); font-weight: 800;
+    line-height: 1.08; letter-spacing: -.045em; max-width: 100%; margin: 12px 0;
+  }
+  #dashboard.ml-home-organized .ml-home-welcome h2 em {
+    display: block; font-style: normal; color: var(--accent);
+  }
+  #dashboard.ml-home-organized .ml-home-welcome p { max-width: 66ch; margin: 0 0 16px; color: var(--muted); }
+  #dashboard.ml-home-organized .ml-home-welcome .actions { justify-content: center; gap: 8px; flex-wrap: wrap; }
+  #dashboard.ml-home-organized .ml-home-welcome .actions button { min-height: 42px; white-space: normal; font-size: 13px; }
+  #dashboard.ml-home-organized .ml-home-welcome .actions .ml-home-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  #dashboard.ml-home-organized [data-home-role="countdown"] { grid-column: 1 / -1; }
+  #dashboard.ml-home-organized [data-home-role="welcome"],
+  #dashboard.ml-home-organized [data-home-role="next"] { grid-column: 1 / -1; }
+  #dashboard.ml-home-organized [data-home-role="daily"] { grid-column: span 8; }
+  #dashboard.ml-home-organized [data-home-role="hours"] { grid-column: span 4; }
+  #dashboard.ml-home-organized #ml26-countdown,
+  #dashboard.ml-home-organized #d47-next,
+  #dashboard.ml-home-organized #daily-hours,
+  #dashboard.ml-home-organized #d47-daily {
+    min-width: 0; padding: 20px; border-radius: 18px; margin: 0;
+  }
+  #dashboard.ml-home-organized #ml26-countdown { flex-wrap: wrap; gap: 12px; height: 100%; }
+  #dashboard.ml-home-organized #ml26-countdown h2 { font-size: 20px; }
+  #dashboard.ml-home-organized #ml26-countdown .ml26-count-right strong { font-size: clamp(42px,5.5vw,70px); line-height: 1.1; }
+  #dashboard.ml-home-organized #d47-next { flex-wrap: wrap; align-items: center; height: 100%; }
+  #dashboard.ml-home-organized #d47-next .d47-target { min-width: min(180px,100%); flex: 0 1 200px; }
+  #dashboard.ml-home-organized #d47-next h3 { overflow-wrap: anywhere; }
+  #dashboard.ml-home-organized #d47-next .d47-eyebrow { display: block; margin-bottom: 6px; }
+  #dashboard.ml-home-organized #d47-daily > .d47-tabs + div {
+    max-height: 320px; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+    padding-right: 8px; border-block: 1px solid var(--border);
+  }
+  #dashboard.ml-home-organized #d47-daily .d47-budget { grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); }
+  #dashboard.ml-home-organized #d47-daily .d47-row > div { min-width: 0; overflow-wrap: anywhere; }
+  #dashboard.ml-home-organized #daily-hours .hours-top h2,
+  #dashboard.ml-home-organized #daily-hours .hours-value { font-family: inherit; }
+  #dashboard.ml-home-organized #daily-hours .hours-week { gap: 4px; }
+  #dashboard.ml-home-organized #daily-hours .hours-week small { font-size: 10px; }
+  #dashboard.ml-home-organized #daily-hours .hours-actions { gap: 6px; }
+  #dashboard.ml-home-organized #daily-hours .hours-actions button { font-size: 12px; }
+  #dashboard.ml-home-organized #ml28-quote { padding: 16px 20px; }
+  #dashboard.ml-home-organized #subject-heatmap .heat-grid { grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); }
+  #dashboard.ml-home-organized [data-home-role="patterns"] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); gap: 14px; align-items: start; }
+  #dashboard.ml-home-organized [data-home-role="patterns"] > .panel {
+    min-width: 0; max-height: 365px; overflow: auto; overflow-wrap: anywhere; margin: 0;
+  }
+  #dashboard.ml-home-organized .ml-home-section {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; background: var(--card);
+  }
+  #dashboard.ml-home-organized .ml-home-section h2 { font-family: inherit; line-height: 1.25; font-size: 19px; font-weight: 750; margin: 0 0 5px; }
+  #dashboard.ml-home-organized .ml-home-section p { color: var(--muted); font-size: 13px; margin: 0; }
+  #dashboard.ml-home-organized .ml-home-section button { flex: none; min-height: 40px; }
+  #dashboard.ml-home-organized[data-home-analytics="closed"] > [data-home-role="analytics"],
+  #dashboard.ml-home-organized[data-home-outlook="closed"] > [data-home-role="outlook"],
+  #dashboard.ml-home-organized[data-home-tools="closed"] > [data-home-role="tools"] { display: none !important; }
+  #dashboard.ml-home-organized .dash-graphs { margin: 0; gap: 16px; align-items: start; }
+  #dashboard.ml-home-organized [data-home-role="tools"] { grid-column: span 6; }
+  #dashboard.ml-home-organized #study-tools-card { grid-column: 1 / -1; }
+}
+@media (min-width: 801px) and (max-width: 1250px) {
+  #dashboard.ml-home-organized > .dash-top { grid-template-columns: 1fr; }
+  #dashboard.ml-home-organized .dash-top > .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #dashboard.ml-home-organized [data-home-role="countdown"],
+  #dashboard.ml-home-organized [data-home-role="next"],
+  #dashboard.ml-home-organized [data-home-role="daily"],
+  #dashboard.ml-home-organized [data-home-role="hours"],
+  #dashboard.ml-home-organized [data-home-role="tools"] { grid-column: 1 / -1; }
+  #dashboard.ml-home-organized #subject-heatmap .heat-grid { grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+  #dashboard.ml-home-organized .dash-graphs { grid-template-columns: 1fr; }
+}
+@media (min-width: 801px) and (max-width: 1020px) {
+  #dashboard.ml-home-organized .dash-top > .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

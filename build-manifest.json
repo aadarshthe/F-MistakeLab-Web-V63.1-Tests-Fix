@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 16808,
-  "index_sha256": "af79f1639b4cafd836ff7b6f4e3f91b657d13aca077066b16b5c53d2d6c59380",
+  "index_size": 16936,
+  "index_sha256": "569b288e2ff7036499b50ed42ab3ef556bf23711ac5fc51c33f9dd69592f8bb2",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -79,6 +79,11 @@
       "name": "dashboard-execution.css",
       "bytes": 2641,
       "sha256": "f23ab2e1f9e8736ddd9653fc767563a4fd96bfec51cee6404cd1b999b6e145b6"
+    },
+    {
+      "name": "dashboard-home.css",
+      "bytes": 7473,
+      "sha256": "651165e7c272693d3e4d5dacbef61ea1f96bb2a434489069f4854f9a25a35ce4"
     },
     {
       "name": "editorial.css",
@@ -376,6 +381,11 @@
       "name": "45-exam-goal-ui.js",
       "bytes": 14879,
       "sha256": "0aa97e523dcb2d12bdad221454676193946d7f15c1b17731390de5d2e2ea0d0a"
+    },
+    {
+      "name": "46-dashboard-home.js",
+      "bytes": 8191,
+      "sha256": "8bbf9033ab9819f4aa03c081efff290913dea1c5d4f1d95b9c02f28be865b234"
     }
   ],
   "vendor": [
