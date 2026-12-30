@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
   "index_size": 19214,
-  "index_sha256": "477fcc3572319ad1bb9814e455ce29181666aab5c1845a298307c7c135e7a2f0",
+  "index_sha256": "14463d4db2744ed286ff1e2465724b01cab70f551a0ccf904dad1145f45b72e7",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -167,8 +167,8 @@
     },
     {
       "name": "quiz-polish.css",
-      "bytes": 1989,
-      "sha256": "00ce68a37421fd940146c67cf5acfdb4c88ec6e27f497523d954b5016efa8c0f"
+      "bytes": 2207,
+      "sha256": "db1795b52474df05e4861e1ae1d901cb33029f88264d561223ecb3695ac6e812"
     },
     {
       "name": "personal-tests.css",

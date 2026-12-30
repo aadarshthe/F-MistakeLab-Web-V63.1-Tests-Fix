@@ -26,3 +26,10 @@ body.dark #exam button.ml-quiz-submit { background:#bce7c6; color:#102d1c; borde
   #exam .ml-quiz-timer strong { font-size:18px; }
   #exam button.ml-quiz-submit { min-height:46px; padding:9px 15px; }
 }
+
+/* Active exam question: match the answer-option text colour. */
+#exam .ml-question-heading + p {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 20px !important; /* Override the existing inline 18px size. */
+}
