@@ -58,7 +58,7 @@
         <span class="sr-sub">${t.stage&&t.id?esc(title):''}${r&&t.stage===1?' · Source: '+short(r.date):''}${t.original&&t.original!==t.date?' · Moved from '+short(t.original):''}${t.done?' ✓ Completed '+short(t.done):''}</span></span>
       </label>
       <div class="sr-actions">${t.minutes?`<b>${time(t.minutes)}</b>`:''}
-      ${t.id?btn('study','Study',t.id):''}${t.stage>0?`<div class="sr-checkpoint-actions"><button type="button" class="alt" data-p48="checkpoint" data-key="${esc(t.key)}">Revision activity</button>${t.id?btn('delete','Delete',t.id,'danger'):''}</div>`:''}
+      ${t.id?`<div class="sr-study-actions">${btn('study','Study',t.id)}${btn('edit','Edit',t.id)}</div>`:''}${t.stage>0?`<div class="sr-checkpoint-actions"><button type="button" class="alt" data-p48="checkpoint" data-key="${esc(t.key)}">Revision activity</button>${t.id?btn('delete','Delete',t.id,'danger'):''}</div>`:''}
       ${t.stage>1&&!t.done&&t.date<=S.now()?btn('retry','Retry tomorrow',t.key):''}
       ${t.stage===1&&!t.done&&late?btn('move','Move D1',t.id):''}
       ${t.key.startsWith('block-')?btn('slot','Change',t.key):''}</div>
@@ -121,7 +121,7 @@
       return `<article class="sr-topic"><div class="sr-between"><div><div class="sr-kicker">${esc(r.subject)} ${t?' / '+short(t.date):''}</div>
       <strong>${esc(r.title)}</strong></div><span class="sr-sub">${count} done</span></div>
       <div class="sr-path">${S.days(p).map(n=>`<div><b>D${n}</b>${cell(r.id+'-'+n,n)}</div>`).join('')}</div>
-      <div class="sr-actions">${btn('study','Study',r.id)}${btn('move','Change D1',r.id)}${btn('resetRow','Reset',r.id)}${btn('delete','Delete',r.id,'danger')}</div></article>`;
+      <div class="sr-actions">${btn('study','Study',r.id)}${btn('edit','Edit',r.id)}${btn('move','Change D1',r.id)}${btn('resetRow','Reset',r.id)}${btn('delete','Delete',r.id,'danger')}</div></article>`;
     }).join('');
     const groups=names.filter(s=>visible({subject:s})).map(s=>{
       const end=p.rows.filter(r=>r.subject===s).map(r=>S.plus(r.day,29)).sort().pop();
@@ -186,7 +186,51 @@
   const modal=document.createElement('dialog');
   modal.id='sr-modal';
   document.body.append(modal);
+  // Editing the text does not recreate the topic or change its checkpoint keys.
+  function editTopic(key){
+    const workspace=data, original=plan()?.rows.find(r=>r.id===key);
+    if(!original||modal.open)return;
+    const initial={title:original.title,subject:original.subject,day:original.day};
+    modal.dataset.mode='edit';
+    modal.setAttribute('aria-labelledby','sr-edit-heading');
+    modal.innerHTML=`<form id="sr-edit-form"><div class="sr-between"><h2 id="sr-edit-heading">Edit topic</h2></div>
+      <div class="sr-edit-meta"><div><small>Subject</small><strong>${esc(initial.subject)}</strong></div><div><small>First study (D1)</small><strong>${short(initial.day)}</strong></div></div>
+      <label for="sr-edit-title">Topic and subtopics</label><textarea id="sr-edit-title" rows="9" required></textarea>
+      <p class="sr-sub">Edit up to 12,000 characters. Existing study dates, completed checkpoints and retries stay the same.</p>
+      <p id="sr-edit-error" role="alert"></p>
+      <div class="sr-edit-actions">${btn('cancel','Cancel')}<button id="sr-edit-save" type="submit">Save changes</button></div></form>`;
+    const field=$('sr-edit-title'), error=$('sr-edit-error'), button=$('sr-edit-save');
+    field.value=initial.title;
+    modal.onclick=e=>{if(e.target.closest('button[data-act="cancel"]')&&!busy)modal.close();};
+    $('sr-edit-form').onsubmit=async e=>{
+      e.preventDefault();
+      if(busy)return;
+      const title=field.value.trim();
+      error.textContent='';
+      if(!title||title.length>12000){
+        error.textContent=!title?'Enter the topic text.':'Enter up to 12,000 characters for one topic.';
+        field.focus();return;
+      }
+      const current=plan(), row=current?.rows.find(r=>r.id===key);
+      if(data!==workspace||!row||row.title!==initial.title||row.subject!==initial.subject||row.day!==initial.day){
+        error.textContent='This topic has changed. Close and reopen the editor to avoid overwriting newer changes.';return;
+      }
+      if(title===initial.title){modal.close();return;}
+      const next=structuredClone(current);
+      next.rows.find(r=>r.id===key).title=title;
+      button.disabled=true;
+      try{
+        if(await commit(next,'Topic updated. Your revision dates and progress are unchanged.'))modal.close();
+        else error.textContent='Could not save your changes. Please try again.';
+      }finally{button.disabled=false;}
+    };
+    modal.showModal();
+    modal.scrollTop=0;
+    field.focus();
+  }
   function editor(mode,key=''){
+    modal.dataset.mode=mode;
+    modal.removeAttribute('aria-labelledby');
     const p=plan()||S.empty(firstDay());
     const row=p.rows.find(r=>r.id===key), slot=mode==='slot', move=mode==='move';
     const day=move?row.day:slot?selected:(selected>=S.now()?selected:firstDay());
@@ -273,9 +317,9 @@
     busy=true;root.inert=true;note=msg;
     try{
       if(next)data.plan35=next;else delete data.plan35;
-      await save();
+      await save();return true;
     }catch(e){
-      data.plan35=prev;note='Could not save. '+e.message;draw();
+      data.plan35=prev;note='Could not save. '+e.message;draw();return false;
     }finally{busy=false;root.inert=false;}
   }
   function tick(input){
@@ -312,6 +356,7 @@
       if($('sr-extra').checked)next.extra=true;
       selected=next.start;view='day';return commit(next);
     }
+    if(act==='edit')return editTopic(key);
     if(['slot','move','new'].includes(act))return editor(act,key);
     if(act==='date')selected=key;
     if(act==='today')selected=firstDay();

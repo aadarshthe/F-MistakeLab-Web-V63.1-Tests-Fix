@@ -90,3 +90,14 @@ body.dark :is(#spaced,#sr-modal,#sr-launch){--good:#a3dbb2;--good-bg:#183826}
 /* Keep the destructive action visibly below Revision activity on any screen. */
 #spaced .sr-checkpoint-actions{display:grid;gap:6px;min-width:0;max-width:100%}
 #spaced .sr-checkpoint-actions>button{width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* Study and Edit share one column; the existing Revision activity/Delete pair stays alongside it. */
+#spaced .sr-study-actions{display:grid;gap:6px;min-width:0;max-width:100%}
+#spaced .sr-study-actions>button{width:100%;white-space:normal;overflow-wrap:anywhere}
+#sr-modal[data-mode="edit"]{width:min(94vw,680px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+#sr-modal .sr-edit-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--control);padding:12px;border-radius:12px}
+#sr-modal .sr-edit-meta small,#sr-modal .sr-edit-meta strong{display:block;overflow-wrap:anywhere}
+#sr-modal .sr-edit-meta small{color:var(--muted);font-size:12px}
+#sr-modal #sr-edit-title{display:block;width:100%;box-sizing:border-box;min-height:120px;max-height:48vh;max-height:48dvh;resize:vertical;white-space:pre-wrap}
+#sr-modal .sr-edit-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+#sr-modal #sr-edit-error:not(:empty){color:var(--accent);font-weight:600}

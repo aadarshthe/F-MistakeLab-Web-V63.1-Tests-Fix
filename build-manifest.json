@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 19249,
-  "index_sha256": "89bc3213d7187f2244f18803777348253f1493d5d958be8cbed1fcfdeadf2446",
+  "index_size": 19251,
+  "index_sha256": "55bcd1a8586bb789252ca499c429d8ba0ee5e31d8a5f04476cb9f7a8c133ea7c",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -137,8 +137,8 @@
     },
     {
       "name": "spaced-revision.css",
-      "bytes": 6362,
-      "sha256": "644af97d4377f3d33045c8d5833c21820313c3429c5bf5566804272a64273909"
+      "bytes": 7381,
+      "sha256": "e010e8eaf28c174ad00ccb8b1901cfdf0d64c359c4bb48c6b16725b85553e28e"
     },
     {
       "name": "study-tools.css",
@@ -309,8 +309,8 @@
     },
     {
       "name": "23-spaced-revision.js",
-      "bytes": 25946,
-      "sha256": "d6b20b0cee30a68ffeb2ab6ffd3941e96796c5c97ed9e96aff0c68a0c3802ba7"
+      "bytes": 28668,
+      "sha256": "cba62db273c47b6e67bbd8140638279a4f06f0fd5695e33e9b3e3f9868a56797"
     },
     {
       "name": "24-master-schedule.js",
