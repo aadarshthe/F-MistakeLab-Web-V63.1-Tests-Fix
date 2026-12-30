@@ -86,3 +86,7 @@ body.dark :is(#spaced,#sr-modal,#sr-launch){--good:#a3dbb2;--good-bg:#183826}
 
 /* Verbatim Batch 3 syllabus: wrap the full text, never truncate. */
 .sr-task-text>span,.sr-topic .sr-between>div{min-width:0;overflow-wrap:anywhere} .sr-task-text strong,.sr-topic strong{white-space:pre-line;overflow-wrap:anywhere}
+
+/* Keep the destructive action visibly below Revision activity on any screen. */
+#spaced .sr-checkpoint-actions{display:grid;gap:6px;min-width:0;max-width:100%}
+#spaced .sr-checkpoint-actions>button{width:100%;white-space:normal;overflow-wrap:anywhere}

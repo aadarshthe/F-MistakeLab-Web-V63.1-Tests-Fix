@@ -137,8 +137,8 @@
     },
     {
       "name": "spaced-revision.css",
-      "bytes": 6108,
-      "sha256": "af23fd7568951c3afc712d99e7343bc4191bbb35366caf30c96abe4b27f88d84"
+      "bytes": 6362,
+      "sha256": "644af97d4377f3d33045c8d5833c21820313c3429c5bf5566804272a64273909"
     },
     {
       "name": "study-tools.css",
@@ -309,8 +309,8 @@
     },
     {
       "name": "23-spaced-revision.js",
-      "bytes": 24805,
-      "sha256": "9ac83f0409943e9da21ae7c76da88779d9a8c2c01757fbeaad1dcfbbd1e55aef"
+      "bytes": 25094,
+      "sha256": "47ccbb638796b8b407a7868d798790c6767e0bfafc168f0c877b0039dd4e655e"
     },
     {
       "name": "24-master-schedule.js",

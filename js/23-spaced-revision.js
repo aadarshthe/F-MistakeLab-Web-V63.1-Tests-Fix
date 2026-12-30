@@ -58,7 +58,7 @@
         <span class="sr-sub">${t.stage&&t.id?esc(title):''}${r&&t.stage===1?' · Source: '+short(r.date):''}${t.original&&t.original!==t.date?' · Moved from '+short(t.original):''}${t.done?' ✓ Completed '+short(t.done):''}</span></span>
       </label>
       <div class="sr-actions">${t.minutes?`<b>${time(t.minutes)}</b>`:''}
-      ${t.id?btn('study','Study',t.id):''}${t.stage>0?'<button type="button" class="alt" data-p48="checkpoint" data-key="'+esc(t.key)+'">Revision activity</button>':''}
+      ${t.id?btn('study','Study',t.id):''}${t.stage>0?`<div class="sr-checkpoint-actions"><button type="button" class="alt" data-p48="checkpoint" data-key="${esc(t.key)}">Revision activity</button>${t.id?btn('delete','Delete',t.id,'danger'):''}</div>`:''}
       ${t.stage>1&&!t.done&&t.date<=S.now()?btn('retry','Retry tomorrow',t.key):''}
       ${t.stage===1&&!t.done&&late?btn('move','Move D1',t.id):''}
       ${t.key.startsWith('block-')?btn('slot','Change',t.key):''}</div>
@@ -343,9 +343,11 @@
       }
     }
     if(act==='delete'||act==='resetRow'){
-      if(!confirm((act==='delete'?'Delete this topic and its checks? Subject dates will adjust.':'Clear all checks and retries for this topic?')+'\n'+row.title))return;
+      if(!row)return;
+      if(!confirm((act==='delete'?'Delete this topic and ALL of its scheduled revision checkpoints, including checks and retries? Subject dates will adjust. Your tests and other topics will stay.':'Clear all checks and retries for this topic?')+'\n'+row.title))return;
       if(act==='delete')S.remove(p,row);
-      else S.clearKeys(p,Object.keys(S.steps).map(n=>row.id+'-'+n));
+      // Clear optional hidden D2 and any checkpoint omitted by the exam cutoff too.
+      S.clearKeys(p,Object.keys(S.steps).map(n=>row.id+'-'+n));
       return commit(p,act==='delete'?'Topic deleted.':'Topic reset.');
     }
     if(act==='reset'){
