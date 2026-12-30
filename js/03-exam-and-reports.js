@@ -60,7 +60,49 @@ function startExam(id){let t=data.tests.find(x=>x.id===id);if(!t||!Array.isArray
 function tickTime(){if(active){let now=Math.min(Date.now(),active.start+active.limit*1000);active.times[idx]=(active.times[idx]||0)+Math.max(0,now-entered)/1000;entered=now}}
 function go(i){if(!active||!Number.isInteger(i)||i<0||i>=active.qs.length)return;tickTime();idx=i;drawQuestion();const panel=$('exam').querySelector('.exam-layout > .panel');if(panel)panel.scrollIntoView({block:'start',behavior:'auto'});}
 function drawQuestion(){let a=active,q=a.qs[idx];$('exam').innerHTML=`<div class="panel"><div class="actions ml-quiz-heading"><h2>${esc(a.name)}</h2><div class="ml-quiz-toolbar"><div class="ml-quiz-timer ml-quiz-total"><span class="ml-quiz-clock-icon" aria-hidden="true">◷</span><span><small>Test timer</small><strong id="remaining"></strong></span></div><button type="button" class="danger ml-quiz-submit" onclick="finishExam(false)"><span aria-hidden="true">➤</span> Submit test</button></div></div><div class="bar"><i id="timebar"></i></div><p>Question ${idx+1} / ${a.qs.length} · ${Object.keys(a.answers).length} answered</p><div class="actions">${a.qs.map((_,i)=>`<button style="${a.flags[i]?'border:2px solid #e2a72f;':''}${i===idx?'outline:2px solid #172522;':''}" class="${a.answers[i]===undefined?'alt':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div></div><div class="panel"><div class="ml-question-heading"><h3>Q${q.n}</h3><div class="ml-quiz-timer ml-question-timer"><span class="ml-quiz-clock-icon" aria-hidden="true">◷</span><span><small>Question timer</small><strong id="qtime"></strong></span></div></div><p style="font-size:18px;white-space:pre-wrap">${esc(q.text.replace(/ (\d+\.) /g,'\n$1 '))}</p>${q.opts.map((o,j)=>`<button style="display:block;width:100%;text-align:left;margin:10px 0;padding:15px" class="${a.answers[idx]===j?'':'alt'}" onclick="active.answers[idx]=${j};drawQuestion()">${letters[j]}. ${esc(o)}</button>`).join('')}${ml46Confidence(a,idx)}<p><button class="alt" onclick="delete active.answers[idx];drawQuestion()">Clear answer</button> <button class="alt" onclick="active.flags[idx]=!active.flags[idx];drawQuestion()">${a.flags[idx]?'Unmark review':'Mark for review'}</button></p><div class="actions"><button class="alt" ${idx===0?'disabled':''} onclick="go(idx-1)">Previous</button>${idx===a.qs.length-1?'<button onclick="finishExam(false)">Submit test</button>':'<button onclick="go(idx+1)">Next question</button>'}</div></div>`;updateClock()}
-function updateClock(){if(!active)return;let left=active.limit-(Date.now()-active.start)/1000;if($('remaining')){$('remaining').textContent=fmt(left);$('timebar').style.width=Math.max(0,left/active.limit*100)+'%';$('qtime').textContent=fmt((active.times[idx]||0)+Math.max(0,Date.now()-entered)/1000)}if(left<=0)finishExam(true)}setInterval(updateClock,250);
+// Whole-test countdown reminders. The existing timer remains the only clock.
+let mlTimerNoticeAttempt=null;
+function mlClearTimerReminder(){
+  document.getElementById('ml-test-timer-reminder')?.remove();
+}
+function mlUpdateTimerReminder(attempt,left){
+  if(!attempt){
+    if(mlTimerNoticeAttempt)mlClearTimerReminder();
+    mlTimerNoticeAttempt=null;return;
+  }
+  if(mlTimerNoticeAttempt!==attempt||left<=0){
+    mlClearTimerReminder();
+    mlTimerNoticeAttempt=attempt;
+  }
+  if(left<=0||!Number.isFinite(left)||document.hidden)return;
+  // UI-only flags travel with the already-persisted live attempt, including resume.
+  const seen=attempt.mlTimerReminders||(attempt.mlTimerReminders={});
+  let threshold=0;
+  if(left<=60&&!seen.one){
+    seen.one=true;seen.five=true;threshold=1;
+  }else if(left>60&&left<=300&&attempt.limit>=300&&!seen.five){
+    seen.five=true;threshold=5;
+  }
+  if(!threshold)return;
+  mlClearTimerReminder();
+  const toast=document.createElement('aside');
+  toast.id='ml-test-timer-reminder';
+  toast.className='ml-timer-reminder'+(threshold===1?' ml-timer-reminder-urgent':'');
+  const message=document.createElement('div');
+  message.setAttribute('role','alert');
+  const heading=document.createElement('strong');
+  heading.textContent=threshold===1?(left<50?'Less than 1 minute left!':'1 minute left!'):(left<270?'Less than 5 minutes left':'5 minutes left');
+  const detail=document.createElement('span');
+  detail.textContent=threshold===1?'Finish your remaining answers. The test will submit automatically when time runs out.':'Check unanswered questions and those marked for review.';
+  message.append(heading,detail);
+  const close=document.createElement('button');
+  close.type='button';close.className='alt';close.textContent='Dismiss';
+  close.setAttribute('aria-label','Dismiss test time reminder');
+  close.addEventListener('click',()=>toast.remove());
+  toast.append(message,close);
+  document.body.append(toast);
+}
+function updateClock(){if(!active){mlUpdateTimerReminder(null,0);return;}let left=active.limit-(Date.now()-active.start)/1000;if($('remaining')){$('remaining').textContent=fmt(left);$('timebar').style.width=Math.max(0,left/active.limit*100)+'%';$('qtime').textContent=fmt((active.times[idx]||0)+Math.max(0,Date.now()-entered)/1000)}mlUpdateTimerReminder(active,left);if(left<=0)finishExam(true)}setInterval(updateClock,250);
 const originalShow=show;show=function(t){if(active&&t!=='exam'){alert('Submit the active test before leaving.');return}originalShow(t)};window.addEventListener('beforeunload',e=>{if(active){e.preventDefault();e.returnValue=''}});
 async function finishExam(auto){if(!active)return;if(!auto){const attempt=active;const answered=attempt.qs.reduce((n,_,i)=>n+(attempt.answers[i]!==undefined?1:0),0);const ok=await mlConfirm({title:'Submit test?',description:attempt.name,details:[['Answered',answered],['Unanswered',attempt.qs.length-answered],['Time remaining',fmt(Math.max(0,attempt.limit-(Date.now()-attempt.start)/1000))],['Total questions',attempt.qs.length]],warning:'Once submitted, you cannot change your answers for this attempt.',accept:'Submit test'});if(!ok||active!==attempt)return;}else{window.mlCloseConfirm?.();}if(!active)return;tickTime();let a=active;const strategyMeta=window.ml31FinishSnapshot?window.ml31FinishSnapshot(a):{};active=null;let rows=a.qs.map((q,i)=>({...q,strikeHistory:a.ml31Round?.strikeHistory?.[i]||[],chosen:a.answers[i]??null,seconds:Math.round(a.times[i]||0),confidence:a.confidence[i]||'',flag:!!a.flags[i],status:a.answers[i]===undefined?'Skipped':a.answers[i]===q.key?'Correct':'Wrong'}));let correct=rows.filter(q=>q.status==='Correct').length,wrong=rows.filter(q=>q.status==='Wrong').length;let m={id:a.id,name:a.name,date:localDate(),startedAt:a.start,submittedAt:Date.now(),paper:a.paper||'GS I',kind:a.kind||'Daily',total:rows.length,correct,wrong,marks:a.marks,penalty:a.penalty,minutes:Math.min(a.limit,(Date.now()-a.start)/1000)/60,notes:'Timed quiz'};data.mocks.push(m);data.attempts.push({...m,test:a.test,personalScheduleId:a.personalScheduleId||null,personalMode:a.personalMode||null,...strategyMeta,sourceIds:(data.tests.find(t=>t.id===a.test)?.sourceIds||[]).slice(),rows});for(let q of rows.filter(q=>q.status==='Wrong'||q.status==='Skipped'||(q.status==='Correct'&&['Guess','Random','Low'].includes(q.confidence)))){let subject=q.subject.includes('Polity')?'Polity':subs.find(s=>q.subject.includes(s))||'Other';data.mistakes.push({id:uid(),mock:m.id,subject,topic:q.topic,question:String(q.n),type:q.status==='Wrong'?'Unclassified':q.status==='Skipped'?'Skipped':'Lucky correct',confidence:q.confidence||'Not rated',date:m.date,prompt:q.text+'\n'+q.opts.map((o,i)=>letters[i]+'. '+o).join('\n'),why:'Selected '+(q.chosen===null?'Skipped':letters[q.chosen])+' · '+q.seconds+' seconds',answer:letters[q.key]+'. '+q.opts[q.key]+'\n'+q.explanation,rule:'Review source explanation',stage:0,next:m.date,reviews:0})}await save();viewAttempt(m.id)}
 function viewAttempt(id){let a=data.attempts.find(x=>x.id===id);if(!a)return;$('exam').innerHTML=`<div class="panel"><button class="alt" onclick="drawExam()">Back to library</button><h2>${esc(a.name)} · Results</h2><div class="grid">${metric('Net marks',score(a).toFixed(2)+' / '+a.total*a.marks)}${metric('Accuracy',pct(a).toFixed(1)+'%')}${metric('Correct / Wrong',a.correct+' / '+a.wrong)}${metric('Skipped',a.total-a.correct-a.wrong)}${metric('Time taken',fmt(a.minutes*60))}${metric('Started',a.startedAt ? esc(new Date(a.startedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' IST') : 'Not recorded')}${metric('Submitted',a.submittedAt ? esc(new Date(a.submittedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'})+' IST') : 'Not recorded')}${metric('Negative marks',(a.wrong*a.marks*a.penalty).toFixed(2))}</div><button onclick="show('insights')">Open topic analytics</button></div><div class="panel"><h2>Question-by-question review</h2>${a.rows.map(q=>`<details><summary>Q${q.n} · ${esc(q.topic)} · ${q.status} · ${fmt(q.seconds)}</summary><p>${esc(q.text)}</p>${q.opts.map((o,j)=>`<p>${letters[j]}. ${esc(o)} ${j===q.key?'✓ Correct':''} ${j===q.chosen?'← Your choice':''}</p>`).join('')}<p>${esc(q.subject)} · ${esc(q.tag)} · ${esc(q.level)}</p><p>${esc(q.explanation)}</p></details>`).join('')}</div>`}

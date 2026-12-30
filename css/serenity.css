@@ -68,6 +68,15 @@ html[data-ml-theme=light] {background:#F7F3EF;color-scheme:light}
 
   html[data-ml-theme=light] body:not(.dark) :is(h1,h2,h3,h4,label,summary,td,.d47-eyebrow,.dp-kicker,.sr-kicker,.eg-kicker,.ml33-eyebrow,.ml26-eyebrow,.hours-label,.hours-value,.m-cap,.ml28-quote-label,.text-quiz-kicker,.p48-kicker,.st-kicker) {color:var(--ink)!important}
   html[data-ml-theme=light] body:not(.dark) :is(p,small,.muted) {color:var(--muted)!important}
+  /* The active question is primary content, not muted metadata.
+     Keep this in the pastel layer: its important rules outrank unlayered overrides. */
+  html[data-ml-theme=light] body:not(.dark) #exam .ml-question-heading + p,
+  body.dark #exam .ml-question-heading + p {
+    color:var(--ink)!important;
+    font-size:20px!important;
+    font-weight:700!important;
+    line-height:1.55;
+  }
   html[data-ml-theme=light] body:not(.dark) a {color:var(--ink)!important}
   html[data-ml-theme=light] body:not(.dark) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,option) {
     color:var(--ink)!important;background:#FFF!important;border-color:#C9C3BD!important;

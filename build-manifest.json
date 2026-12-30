@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 19214,
-  "index_sha256": "14463d4db2744ed286ff1e2465724b01cab70f551a0ccf904dad1145f45b72e7",
+  "index_size": 19217,
+  "index_sha256": "7fb7087bf44e78d18beefb140e7859fbec63e093d0ac439e2ec13276833b390a",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -132,8 +132,8 @@
     },
     {
       "name": "serenity.css",
-      "bytes": 25227,
-      "sha256": "a5114c4d2e93890fee4b64ca2b61e9fc9625c13ab4cee406b7d7489c090b05e5"
+      "bytes": 25620,
+      "sha256": "54535f27a201dd550c5f36da22c36a5858a6e110821bad7715d8876c8261bb89"
     },
     {
       "name": "spaced-revision.css",
@@ -167,8 +167,8 @@
     },
     {
       "name": "quiz-polish.css",
-      "bytes": 2207,
-      "sha256": "db1795b52474df05e4861e1ae1d901cb33029f88264d561223ecb3695ac6e812"
+      "bytes": 3428,
+      "sha256": "430f8af0320eb3cd350c10ec422c3c5ff0c93f7e08983df90f09434c58badb47"
     },
     {
       "name": "personal-tests.css",
@@ -209,8 +209,8 @@
     },
     {
       "name": "03-exam-and-reports.js",
-      "bytes": 39862,
-      "sha256": "5c29672ebb0d6e3a537d4cf6a785f8452d7c34a10798e47100b1cb6b0b91767e"
+      "bytes": 41884,
+      "sha256": "b5aa1533ae20e9fc3c4672c4ad00e6569ca925ad10170c5ffedc379e4ac8b34d"
     },
     {
       "name": "04-performance-analytics.js",

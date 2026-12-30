@@ -33,3 +33,32 @@ body.dark #exam button.ml-quiz-submit { background:#bce7c6; color:#102d1c; borde
   font-weight: 700;
   font-size: 20px !important; /* Override the existing inline 18px size. */
 }
+
+/* Non-blocking reminders for the overall exam deadline. */
+body #ml-test-timer-reminder {
+  position: fixed;
+  z-index: 9000;
+  inset-block-start: max(76px, calc(env(safe-area-inset-top, 0px) + 64px));
+  inset-inline-end: 20px;
+  width: min(380px, calc(100vw - 40px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-inline-start: 5px solid #FFE59A;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+body #ml-test-timer-reminder.ml-timer-reminder-urgent { border-inline-start-color: #EFB5C1; }
+#ml-test-timer-reminder strong { display: block; font-size: 18px; line-height: 1.35; color: var(--ink); }
+#ml-test-timer-reminder [role="alert"] span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+#ml-test-timer-reminder button { align-self: flex-end; min-height: 44px; }
+#ml-test-timer-reminder button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 600px) {
+  body #ml-test-timer-reminder { inset-inline-end: 12px; width: calc(100vw - 24px); }
+}
