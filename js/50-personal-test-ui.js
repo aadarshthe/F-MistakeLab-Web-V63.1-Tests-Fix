@@ -85,11 +85,14 @@
           errorEl.textContent='This official attempt is unfinished. Resume or discard it in Test Library before rescheduling.';return;
         }
       } catch(err){errorEl.textContent='Could not check the saved attempt. Export a backup before continuing.';return;}
-      if(!confirm('Changing the start time allows a new official attempt. Existing completed results will remain. Continue?'))return;
+      if(!await mlConfirm({title:'Change test start?',description:'Changing the start time allows a new official attempt. Existing results remain.',accept:'Continue'}))return;
       delete next.officialAttemptId;
     }
+    saving=true;
+    const approved=await mlConfirm({title:'Schedule this test?',description:next.title,details:[['Opens',showTime(next.startAt)],['Closes',showTime(next.endAt)],['Practice opens',showTime(next.practiceAt)]],accept:'Yes, schedule test'});
+    if(!approved){saving=false;return;}
     const before=data.personalProtectedTests;
-    data.personalProtectedTests=[...schedules().filter(s=>s.id!==next.id),next];saving=true;
+    data.personalProtectedTests=[...schedules().filter(s=>s.id!==next.id),next];
     try{await save();editing='';draw();}catch(err){data.personalProtectedTests=before;errorEl.textContent='Could not save the schedule: '+err.message;}finally{saving=false;}
   });
   root.addEventListener('change', e=>{
