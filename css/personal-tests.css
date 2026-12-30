@@ -22,5 +22,7 @@
 .pt-dates dt { color:var(--muted); font-size:12px; }.pt-dates dd { margin:3px 0 0; font-weight:700; }
 .pt-count { font-variant-numeric:tabular-nums; }.pt-actions { display:flex; gap:8px; flex-wrap:wrap; }
 .pt-actions button { min-height:44px; }.pt-history li { margin:8px 0; }
+.pt-actions button[data-pt=start]{background:#104d30;color:#fff;border:1px solid #104d30;border-radius:999px;padding:10px 18px}
+.pt-actions button[data-pt=start]:disabled{background:#e4e7e3!important;color:#505c53!important;border-color:#b8c3b9!important;opacity:1}
 body.dark .pt-live { background:#244b34; color:#e5ffeb; }body.dark .pt-locked,body.dark .pt-release_pending { background:#4f401c; color:#ffedb8; }body.dark .pt-practice_open { background:#244553; color:#e3f5ff; }
 @media(max-width:600px) { .pt-disclaimer,.pt-form,.pt-card,.pt-history { padding:15px; } .pt-actions button { flex:1 1 auto; } }

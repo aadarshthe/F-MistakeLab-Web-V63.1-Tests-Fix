@@ -77,6 +77,17 @@
       duration:Number(f.get('duration')),marks:Number(f.get('marks')),deduction:Number(f.get('deduction'))};
     const problem=M.validate(next);
     if(!test || problem){errorEl.textContent=problem||'The selected test is no longer available.';return;}
+    if(existing?.officialAttemptId && Number(existing.startAt)!==Number(next.startAt)){
+      const liveKey=typeof mlLiveKey==='function'?mlLiveKey():window.__mlLiveKey||'ml-live';
+      try {
+        const draft=JSON.parse(localStorage.getItem(liveKey)||'null');
+        if(draft?.active?.id===existing.officialAttemptId){
+          errorEl.textContent='This official attempt is unfinished. Resume or discard it in Test Library before rescheduling.';return;
+        }
+      } catch(err){errorEl.textContent='Could not check the saved attempt. Export a backup before continuing.';return;}
+      if(!confirm('Changing the start time allows a new official attempt. Existing completed results will remain. Continue?'))return;
+      delete next.officialAttemptId;
+    }
     const before=data.personalProtectedTests;
     data.personalProtectedTests=[...schedules().filter(s=>s.id!==next.id),next];saving=true;
     try{await save();editing='';draw();}catch(err){data.personalProtectedTests=before;errorEl.textContent='Could not save the schedule: '+err.message;}finally{saving=false;}
