@@ -32,3 +32,15 @@ body.dark .scheduled-home .sh-subject,body.dark .scheduled-home .sh-status{backg
  #m-home .scheduled-home .sh-actions button[data-sh=start]{background:#103923;color:#fff;padding:9px 13px}
  #m-home .scheduled-home .sh-actions button.alt{background:var(--control);color:var(--ink);padding:9px 13px}
 }
+
+/* Keep the two dashboard columns in the header's available content area. */
+@media(min-width:1100px){
+ body>header:has(>#scheduled-home:not([hidden])){box-sizing:border-box;padding-right:42%!important;min-height:510px}
+ body>header:has(>#scheduled-home:not([hidden])) #cloudBar,body>header:has(>#scheduled-home:not([hidden]))>.android-promo[data-android-placement=workspace]{max-width:100%!important;width:100%!important;box-sizing:border-box}
+ body>header>#scheduled-home{width:35%;right:32px;top:115px}
+}
+.scheduled-home,.scheduled-home *{letter-spacing:normal!important}
+.scheduled-home .sh-title{background:#104d30;color:#fff}
+.scheduled-home .sh-title button,body.dark .scheduled-home .sh-title button{color:#fff!important;border:1px solid #b9d8c4!important;border-radius:999px!important;padding:4px 12px!important;background:transparent!important}
+.scheduled-home .sh-times{background:#e1f1e7}.scheduled-home .sh-count{background:#fff1c4;border-radius:999px;padding:9px 12px;color:#173123}
+body.dark .scheduled-home .sh-times{background:#294239}body.dark .scheduled-home .sh-count{background:#51421c;color:#fff0c1}

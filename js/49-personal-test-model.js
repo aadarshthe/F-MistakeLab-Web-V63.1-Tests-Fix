@@ -19,7 +19,7 @@
   }
   function access(s, now = Date.now()) {
     const status = state(s, now);
-    if (status === 'LIVE' && !s.officialAttemptId) return {allowed: true, mode: 'official', status};
+    if (status === 'LIVE' && now < Number(s.startAt) + 10 * 60 * 1000 && !s.officialAttemptId) return {allowed: true, mode: 'official', status};
     if (status === 'PRACTICE_OPEN') return {allowed: true, mode: 'practice', status};
     return {allowed: false, mode: null, status};
   }

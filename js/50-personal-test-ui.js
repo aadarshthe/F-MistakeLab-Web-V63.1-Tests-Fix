@@ -120,7 +120,7 @@
     const s=scheduleFor(id);
     if(s){
       const access=M.access(s);
-      if(!access.allowed){alert(access.status==='LIVE'?'Your official attempt has already been started. Resume it from the library.':'This personal schedule does not allow a new attempt yet. Open Protected Tests for details.');return;}
+      if(!access.allowed){alert(access.status==='LIVE'?(s.officialAttemptId?'Your official attempt has already been started. Resume it from the library.':'The ten-minute entry window has closed.'):'This personal schedule does not allow a new attempt yet. Open Protected Tests for details.');return;}
       const dur=$('duration-'+id),marks=$('marks-'+id),penalty=$('penalty-'+id);
       if(!dur||!marks||!penalty){alert('Open the test in your library and try again.');return;}
       dur.value=s.duration;marks.value=s.marks;penalty.value=s.deduction;
@@ -130,7 +130,7 @@
     const mode=M.access(s).mode;
     active.personalScheduleId=s.id;active.personalMode=mode;
     if(mode==='official'){
-      active.limit=Math.min(active.limit,Math.max(0,(s.endAt-active.start)/1000));
+      // A start within the ten-minute entry window receives the full selected duration.
       s.officialAttemptId=active.id;
     }
     persistLive();updateClock();

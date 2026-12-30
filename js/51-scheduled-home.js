@@ -22,7 +22,7 @@
     const status=M.state(s),available=M.access(s),due=status==='LOCKED'?s.startAt:status==='LIVE'?s.endAt:status==='RELEASE_PENDING'?s.practiceAt:null;
     const names={LOCKED:'Locked',LIVE:'Live',RELEASE_PENDING:'Practice locked',PRACTICE_OPEN:'Practice available'};
     const dueLabel=status==='LOCKED'?'Opens in':status==='LIVE'?'Official window ends in':'Practice opens in';
-    const caption=status==='PRACTICE_OPEN'?'Unlimited practice attempts':status==='LIVE'&&s.officialAttemptId?'Official attempt already started':'';
+    const caption=status==='PRACTICE_OPEN'?'Unlimited practice attempts':status==='LIVE'&&s.officialAttemptId?'Official attempt already started':status==='LIVE'&&!available.allowed?'Entry window closed':'';
     widget.hidden=false;
     widget.innerHTML=`<div class="sh-title"><strong>Your scheduled tests</strong><button type="button" data-sh="all">View all →</button></div>
       <div class="sh-body"><div class="sh-row"><span class="sh-subject">${esc(ml30Subject(t))}</span><span class="sh-status sh-${esc(status.toLowerCase())}">${esc(names[status])}</span></div>
@@ -30,7 +30,7 @@
       <dl class="sh-times"><div><dt>Opens</dt><dd>${esc(formatDate(s.startAt))}</dd></div><div><dt>Closes</dt><dd>${esc(formatDate(s.endAt))}</dd></div><div><dt>Practice</dt><dd>${esc(formatDate(s.practiceAt))}</dd></div></dl>
       ${due!==null?`<p class="sh-count">${esc(dueLabel)}: <strong data-sh-count="${esc(due)}">${esc(remaining(due))}</strong></p>`:''}${caption?'<p class="sh-count">'+esc(caption)+'</p>':''}
       <div class="sh-actions"><button type="button" data-sh="start" ${available.allowed?'':'disabled'}>${status==='PRACTICE_OPEN'?'Start practice':'Start official test'}</button><button type="button" data-sh="history" class="alt">Attempt history</button></div></div>`;
-    fingerprint=JSON.stringify([s.id,status,s.officialAttemptId,t.name,s.startAt,s.endAt,s.practiceAt,s.duration,s.marks,t.qs?.length]);
+    fingerprint=JSON.stringify([s.id,status,available.allowed,s.officialAttemptId,t.name,s.startAt,s.endAt,s.practiceAt,s.duration,s.marks,t.qs?.length]);
   }
   function mount() {
     if(tab!=='dashboard'){widget.hidden=true;return;}
@@ -62,7 +62,7 @@
   setInterval(()=>{
     if(tab!=='dashboard'||widget.hidden)return;
     const s=pick(),t=s&&(data.tests||[]).find(x=>x.id===s.testId);
-    const next=s&&t?JSON.stringify([s.id,M.state(s),s.officialAttemptId,t.name,s.startAt,s.endAt,s.practiceAt,s.duration,s.marks,t.qs?.length]):'';
+    const next=s&&t?JSON.stringify([s.id,M.state(s),M.access(s).allowed,s.officialAttemptId,t.name,s.startAt,s.endAt,s.practiceAt,s.duration,s.marks,t.qs?.length]):'';
     if(next!==fingerprint){draw();return;}
     widget.querySelectorAll('[data-sh-count]').forEach(el=>{el.textContent=remaining(el.dataset.shCount);});
   },1000);

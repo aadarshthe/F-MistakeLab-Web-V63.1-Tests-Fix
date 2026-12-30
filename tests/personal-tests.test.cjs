@@ -50,10 +50,10 @@ test('scheduled starts are blocked before opening and smart practice excludes th
   assert.equal(ctx.active,null);assert.match(ctx.lastAlert,/does not allow/);
   assert.deepEqual(Array.from(ctx.bank(),q=>q.uid),['test2:1']);
 });
-test('official attempt is tagged, limited to closing time, and cannot start twice',()=>{
+test('official attempt is tagged, receives full duration, and cannot start twice',()=>{
   const {ctx,s,nodes}=harness('LIVE');ctx.startExam('test1');
   assert.equal(ctx.active.personalMode,'official');assert.equal(ctx.active.personalScheduleId,'s1');
-  assert.ok(ctx.active.limit<=100 && ctx.active.limit>0);assert.equal(s.officialAttemptId,'attempt1');
+  assert.equal(ctx.active.limit,3600);assert.equal(s.officialAttemptId,'attempt1');
   assert.equal(nodes['duration-test1'].value,60);
   ctx.active=null;ctx.startExam('test1');assert.equal(ctx.active,null);assert.match(ctx.lastAlert,/already/);
 });
@@ -63,3 +63,5 @@ test('practice opens after release and permits repeated attempts',()=>{
   ctx.active=null;ctx.startExam('test1');assert.equal(ctx.active.personalMode,'practice');
   assert.deepEqual(Array.from(ctx.bank(),q=>q.uid),['test1:1','test2:1']);
 });
+
+test('entry closes ten minutes after scheduled start',()=>{const s={...schedule,startAt:1000,endAt:2000000,practiceAt:3000000};assert.equal(model.access(s,600999).allowed,true);assert.equal(model.access(s,601000).allowed,false);});
