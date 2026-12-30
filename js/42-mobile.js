@@ -19,7 +19,7 @@ const paths={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const act=(key,label,cls='')=>'<button type="button" class="'+cls+'" data-m="'+key+'">'+label+'</button>';
-const groups=[['Study',['dailyPlanner','spaced','execution','backlogTracker','revision','preparationTools']],['Practice',['exam','mocks','mistakes','smart']],['Progress',['insights','subjectperf','strategy']],['Storage',['files']]];
+const groups=[['Study',['dailyPlanner','spaced','execution','backlogTracker','revision','preparationTools']],['Practice',['exam','mocks','mistakes','smart','protectedTests']],['Progress',['insights','subjectperf','strategy']],['Storage',['files']]];
 const dock=[['dashboard','Home','home'],['dailyPlanner','Plan','plan'],['exam','Tests','test'],['insights','Stats','chart'],['all','More','more']];
 const tools=$('workspace-toolbar');
 const frame=document.createElement('div');frame.id='m-frame';

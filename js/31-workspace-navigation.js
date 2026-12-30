@@ -14,7 +14,7 @@ $('wn-forward').innerHTML=icon('<path d="m12 5 7 7-7 7M19 12H4"/>');
 toolbar.querySelector('.wn-search-icon').innerHTML=icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>');
 const groups=[
  ['Study workspace',['dailyPlanner','spaced','execution','backlogTracker','revision','preparationTools']],
- ['Tests & practice',['mocks','exam','smart','mistakes']],
+ ['Tests & practice',['mocks','exam','smart','mistakes','protectedTests']],
  ['Analytics',['insights','subjectperf','strategy']],
  ['Resources',['files']]
 ];

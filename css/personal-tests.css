@@ -1,0 +1,26 @@
+.pt-page { display:grid; gap:16px; }
+.pt-page.hide { display:none; }
+.pt-heading,.pt-card-top { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.pt-heading h2,.pt-heading p,.pt-card h3 { margin:0; }
+.pt-heading p { color:var(--muted); margin-top:5px; }
+.pt-disclaimer,.pt-form,.pt-card,.pt-history { background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:18px; padding:20px; }
+.pt-disclaimer { border-left:4px solid #bd8c16; }
+.pt-disclaimer p,.pt-note,.pt-meta { color:var(--muted); margin:8px 0; }
+.pt-form { display:grid; gap:12px; }
+.pt-form h3,.pt-list>h3 { margin:0; }
+.pt-form label { display:grid; gap:5px; }
+.pt-form label[hidden] { display:none !important; }
+.pt-form input,.pt-form select { width:100%; box-sizing:border-box; }
+.pt-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; }
+.pt-list { display:grid; gap:12px; }
+.pt-card-top h3 { margin-top:4px; overflow-wrap:anywhere; }
+.pt-subject { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.pt-badge { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; padding:5px 10px; color:var(--ink); background:var(--control); font-size:12px; font-weight:700; }
+.pt-live { background:#d8efdc; color:#173f25; }.pt-locked,.pt-release_pending { background:#fff0c9; color:#5d4106; }.pt-practice_open { background:#d9eefa; color:#173d51; }
+.pt-dates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; margin:14px 0; }
+.pt-dates div { padding:10px; background:var(--control); border:1px solid var(--border); border-radius:12px; }
+.pt-dates dt { color:var(--muted); font-size:12px; }.pt-dates dd { margin:3px 0 0; font-weight:700; }
+.pt-count { font-variant-numeric:tabular-nums; }.pt-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.pt-actions button { min-height:44px; }.pt-history li { margin:8px 0; }
+body.dark .pt-live { background:#244b34; color:#e5ffeb; }body.dark .pt-locked,body.dark .pt-release_pending { background:#4f401c; color:#ffedb8; }body.dark .pt-practice_open { background:#244553; color:#e3f5ff; }
+@media(max-width:600px) { .pt-disclaimer,.pt-form,.pt-card,.pt-history { padding:15px; } .pt-actions button { flex:1 1 auto; } }

@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'), theme=read('css/serenity.css'), glass=read('css/pastel-glass.css');
 const source=read('js/48-pastel-glass.js');
-const url='https://github.com/aadarshthe/-F---MistakeLab-Android-V63.1-Tests-Fix/actions/runs/52364062707/artifacts/18077584176';
+const url='https://drive.google.com/file/d/1nsP9804RUOod3znIKI0XtHpYTATpI-Ax/view?usp=drive_link';
 test('the six exact reference colors replace the forest palette',()=>{
   for(const color of ['#111111','#F7F3EF','#FFE59A','#EFB5C1','#B7E1D1','#A9D3EF']) assert(theme.includes(color),color);
   for(const old of ['#1F3D2E','#6B7F4E','#A2B5A0','#DCC8A3']) assert(!theme.includes(old),old);
@@ -30,10 +30,10 @@ test('weekly days and quiz semantic colors remain distinct and accessible',()=>{
   assert(read('css/quiz-selection.css').includes('button.choice.selected:not(.good,.bad)::after'));
   assert(read('js/29-daily-hours.js').includes('data-d47="date"'));
 });
-test('Android link uses exact artifact URL with secure external navigation and accessible icon',()=>{
+test('Android link uses Drive URL with secure external navigation and accessible icon',()=>{
   assert(html.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'));
   assert(html.includes('class="android-bot"'));
-  assert(html.includes('aria-label="Download MistakeLab for Android via GitHub (opens in a new tab)"'));
+  assert(html.includes('aria-label="Download MistakeLab for Android via Google Drive (opens in a new tab)"'));
   assert.equal((html.match(/id="ml-android-template"/g)||[]).length,1);
   assert(html.includes('class="android-promo"'));
   assert(!html.includes('download="'+url+'"'));
