@@ -66,3 +66,7 @@ body #ml-test-timer-reminder.ml-timer-reminder-urgent { border-inline-start-colo
 /* The question itself is pitch black in light mode; keep dark-mode ink. */
 #exam { --ml-exam-question-ink: #000000; }
 body.dark #exam { --ml-exam-question-ink: var(--ink); }
+
+/* Review borders must stay visible against both neutral and answered fills. */
+#exam { --ml-review-border: #946000; }
+body.dark #exam { --ml-review-border: #F3C75C; }

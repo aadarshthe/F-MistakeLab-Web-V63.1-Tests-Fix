@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
   "index_size": 19222,
-  "index_sha256": "77b56d68fd544565e53aece4728b5a6f9277ac5eca24e335ccd99a069be517e0",
+  "index_sha256": "5be1e69afa3f46f5acd8d731d9384e5523dbfbbcb4de851ee519e6d24e841e23",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -167,8 +167,8 @@
     },
     {
       "name": "quiz-polish.css",
-      "bytes": 3604,
-      "sha256": "cef9af38c6f1fc33ea30f1d41d61f71708ae5d89ab6deff939590355bb7be99b"
+      "bytes": 3773,
+      "sha256": "9568f3319527576bd84c3b81e928c4351f8330f8fe453ce55898d29ad19a2fce"
     },
     {
       "name": "personal-tests.css",
@@ -209,8 +209,8 @@
     },
     {
       "name": "03-exam-and-reports.js",
-      "bytes": 41985,
-      "sha256": "4a42cd5c1de0a2a81d73fdc45c2a02c77f4166d68e6a7daa9e0c3481ed6d848a"
+      "bytes": 42250,
+      "sha256": "ab4891356fa6254edcde83828e7cae8162547c8ba519b8c83bc2ad1b45696011"
     },
     {
       "name": "04-performance-analytics.js",

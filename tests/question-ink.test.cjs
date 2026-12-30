@@ -18,6 +18,6 @@ test('timed test renders a pitch-black, theme-aware question protected from mute
  assert.match(css,/#exam\s*\{\s*--ml-exam-question-ink:\s*#000000;\s*\}/);
  assert.match(css,/body\.dark #exam\s*\{\s*--ml-exam-question-ink:\s*var\(--ink\);\s*\}/);
  const html=read('index.html');
- assert.match(html,/quiz-polish\.css\?v=63\.1-quiz4-black/);
- assert.match(html,/03-exam-and-reports\.js\?v=65-black-question1/);
+ assert.match(html,/quiz-polish\.css\?v=63\.1-quiz5-review/);
+ assert.match(html,/03-exam-and-reports\.js\?v=65-review-border1/);
 });
