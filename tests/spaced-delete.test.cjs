@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),test=require('node:test');
 const root=path.resolve(__dirname,'..');
-function setup(){
+function setup(modal){
   const nodes={}; let allowed=false, message='', writes=0;
   function element(id=''){
     return {id,innerHTML:'',className:'',dataset:{},open:false,inert:false,handlers:{},
@@ -9,7 +9,7 @@ function setup(){
       showModal(){this.open=true},close(){this.open=false},scrollIntoView(){}}
   }
   const main=element('main'),body=element('body');
-  const c=vm.createContext({Intl,Date,console,structuredClone,window:{},setInterval:()=>0,
+  const c=vm.createContext({Intl,Date,console,structuredClone,window:{...(modal?{mlConfirm:modal}:{})},setInterval:()=>0,
     document:{createElement:()=>element(),body,querySelector:()=>main,addEventListener:()=>{}},
     confirm:m=>{message=m;return allowed},nodes,write:()=>{writes++}});
   for(const f of ['44-exam-goal-model.js','20-pnp-calendar.js','21-revision-engine.js','24-master-schedule.js'])
@@ -61,4 +61,12 @@ test('backlog and Tracker reuse the same confirmed topic deletion',async()=>{
  assert.match(x.spaced.innerHTML,/data-act="delete" data-key="B3-001"/);
  x.allow();await x.click('delete','B3-001');
  assert.equal(x.value('data.plan35.rows.length'),107);
+});
+
+test('custom Delete topic dialog passes the full title and does not delete until confirmed',async()=>{
+ let approved=false,options;
+ const x=setup(async value=>{options=value;return approved});
+ const title=x.value("data.plan35.rows.find(r=>r.id==='B3-001').title");
+ await x.click('delete','B3-001');assert.equal(x.writes,0);assert.equal(options.topicPreview,title);assert.equal(options.danger,true);assert.equal(options.accept,'Delete topic');
+ approved=true;await x.click('delete','B3-001');assert.equal(x.writes,1);assert.equal(x.value("data.plan35.rows.some(r=>r.id==='B3-001')"),false);
 });

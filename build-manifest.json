@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 19222,
-  "index_sha256": "5be1e69afa3f46f5acd8d731d9384e5523dbfbbcb4de851ee519e6d24e841e23",
+  "index_size": 19249,
+  "index_sha256": "89bc3213d7187f2244f18803777348253f1493d5d958be8cbed1fcfdeadf2446",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -182,8 +182,8 @@
     },
     {
       "name": "confirm-modal.css",
-      "bytes": 1258,
-      "sha256": "62a9aef970a81ed7ad09efd7fb80803e4bb757b95f4bec966d835c9b974301df"
+      "bytes": 3700,
+      "sha256": "dece91750f295095a723b719a7cd1ccdaa9d893260dd78169cd2d738b146ed36"
     }
   ],
   "scripts": [
@@ -309,8 +309,8 @@
     },
     {
       "name": "23-spaced-revision.js",
-      "bytes": 25094,
-      "sha256": "47ccbb638796b8b407a7868d798790c6767e0bfafc168f0c877b0039dd4e655e"
+      "bytes": 25946,
+      "sha256": "d6b20b0cee30a68ffeb2ab6ffd3941e96796c5c97ed9e96aff0c68a0c3802ba7"
     },
     {
       "name": "24-master-schedule.js",
@@ -324,8 +324,8 @@
     },
     {
       "name": "26-custom-topics.js",
-      "bytes": 4837,
-      "sha256": "0556801f6df2c6cadc17111788bc289a8c28c2fece0f3148d03d18b194cc893a"
+      "bytes": 6229,
+      "sha256": "b955a6f3cda804965b44f643d0c16d193e05a9a1ff451e6bb7b887299679f01c"
     },
     {
       "name": "27-daily-planner.js",
@@ -449,8 +449,8 @@
     },
     {
       "name": "52-confirm-modal.js",
-      "bytes": 2470,
-      "sha256": "dc725f4de000004a7ad07a5d865eb9a43ef27e0fcd96d18cdf6e74787ea99059"
+      "bytes": 3381,
+      "sha256": "79fa5cf1484c509a4de9fd63bba8516b215a12c5cf7dbc1e62595f37acd59e65"
     }
   ],
   "vendor": [

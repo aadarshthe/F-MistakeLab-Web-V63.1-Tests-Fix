@@ -193,7 +193,7 @@
     modal.innerHTML=`<form id="sr-form"><div class="sr-between"><h2>${slot?'Change practice block':move?'Change start date':'Start a subject'}</h2>${btn('cancel','Close')}</div>
       ${move?`<b>${esc(row.title)}</b>`:`<label>Subject<select id="sr-subject">${options(allSubjects(p),slot?p.blocks[key]:'Polity')}</select></label>`}
       ${!slot&&!move?`<label>What to schedule<select id="sr-unit"></select></label>
-       <label id="sr-manual">Topic or chapter<input id="sr-custom" maxlength="130" placeholder="e.g. Fundamental rights"></label>`:''}
+       <label id="sr-manual">Topic or chapter<textarea id="sr-custom" rows="6" placeholder="Paste the full topic, up to 12,000 characters"></textarea></label>`:''}
       ${slot?'':`<label>Day 1<input id="sr-start" type="date" required min="2000-01-01" max="${S.plus(S.exam,-1)}" value="${day}"></label>
       <div class="sr-line">${btn('now','Start today')}${btn('free','Next free day')}</div>
       <div class="sr-sub" id="sr-preview"></div>`}
@@ -247,6 +247,7 @@
             else if(unit()==='custom'){
               const title=$('sr-custom').value.trim();
               if(!title)throw Error('Enter the topic name.');
+              if(title.length>12000)throw Error('Enter up to 12,000 characters for one topic.');
               items=[{id:uid(),subject:subject(),title}];
             }else items=[catalog.get(unit())];
             for(const [i,t] of items.entries()){
@@ -344,8 +345,21 @@
     }
     if(act==='delete'||act==='resetRow'){
       if(!row)return;
-      if(!confirm((act==='delete'?'Delete this topic and ALL of its scheduled revision checkpoints, including checks and retries? Subject dates will adjust. Your tests and other topics will stay.':'Clear all checks and retries for this topic?')+'\n'+row.title))return;
-      if(act==='delete')S.remove(p,row);
+      if(act==='delete'){
+        const workspace=data, original=plan();
+        const approved=typeof window.mlConfirm==='function'
+          ? await window.mlConfirm({
+              title:'Delete this topic?',
+              description:'Remove this topic from your spaced revision plan.',
+              details:[['Subject',row.subject],['First study',short(row.day)]],
+              topicPreview:row.title,
+              warning:'All scheduled revision checkpoints, checks and retries for this topic will be removed. Subject dates will adjust. Your tests and other topics will stay.',
+              accept:'Delete topic',danger:true
+            })
+          : confirm('Delete this topic and ALL of its scheduled revision checkpoints, including checks and retries? Subject dates will adjust. Your tests and other topics will stay.\n'+row.title);
+        if(!approved||busy||data!==workspace||plan()!==original)return;
+        S.remove(p,row);
+      }else if(!confirm('Clear all checks and retries for this topic?\n'+row.title))return;
       // Clear optional hidden D2 and any checkpoint omitted by the exam cutoff too.
       S.clearKeys(p,Object.keys(S.steps).map(n=>row.id+'-'+n));
       return commit(p,act==='delete'?'Topic deleted.':'Topic reset.');
