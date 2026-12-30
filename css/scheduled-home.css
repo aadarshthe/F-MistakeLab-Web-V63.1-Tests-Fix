@@ -1,0 +1,34 @@
+.scheduled-home[hidden]{display:none!important}
+.scheduled-home{box-sizing:border-box;color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #17271b0d;letter-spacing:normal;font-size:14px}
+.scheduled-home .sh-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;background:linear-gradient(110deg,#fffdf4,#fff2c9);border-bottom:1px solid var(--border)}
+.scheduled-home .sh-title strong{font-size:16px;letter-spacing:-.02em}
+.scheduled-home .sh-title button{background:transparent;color:#173123;padding:4px 0;min-height:36px;border:0;white-space:nowrap}
+.scheduled-home .sh-body{padding:15px 17px}
+.scheduled-home .sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scheduled-home .sh-subject,.scheduled-home .sh-status{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:750;background:#def1df;color:#173b26}
+.scheduled-home .sh-locked,.scheduled-home .sh-release_pending{background:#fff0c9;color:#5d4106}
+.scheduled-home .sh-practice_open{background:#d9eefa;color:#173d51}
+.scheduled-home h3{font-size:17px!important;line-height:1.35;margin:8px 0 3px!important;letter-spacing:-.02em!important;overflow-wrap:anywhere}
+.scheduled-home .sh-meta,.scheduled-home .sh-count{font-size:13px;color:var(--muted);margin:7px 0}
+.scheduled-home .sh-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0;background:var(--control);border:1px solid var(--border);border-radius:12px;padding:9px}
+.scheduled-home .sh-times div{min-width:0}.scheduled-home .sh-times dt{font-size:11px;color:var(--muted)}
+.scheduled-home .sh-times dd{margin:2px 0 0;font-size:12px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.scheduled-home .sh-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.scheduled-home .sh-actions button{border-radius:14px;min-height:44px;padding:9px 13px}
+.scheduled-home .sh-actions button[data-sh=start]{background:#103923;color:white;border:1px solid #103923}
+.scheduled-home .sh-actions button:disabled{opacity:.5;cursor:not-allowed}
+body.dark .scheduled-home .sh-title{background:#27352b}body.dark .scheduled-home .sh-title button{color:#e7f4e8}
+body.dark .scheduled-home .sh-subject,body.dark .scheduled-home .sh-status{background:#294b37;color:#e7f7e9}
+@media(min-width:1100px){
+ body>header:has(>#scheduled-home:not([hidden])){min-height:410px}
+ body>header:has(>#scheduled-home:not([hidden])) #cloudBar{max-width:56%!important}
+ body>header:has(>#scheduled-home:not([hidden]))>.android-promo[data-android-placement=workspace]{max-width:56%!important}
+ body>header>#scheduled-home{position:absolute;top:105px;right:32px;width:38%;max-width:550px;z-index:1}
+}
+@media(min-width:801px) and (max-width:1099px){body>header>#scheduled-home{position:relative;margin-top:16px;max-width:100%}}
+@media(max-width:800px){
+ #m-home>#scheduled-home{margin:14px 0}
+ #m-home .scheduled-home button{width:auto;min-height:44px}
+ #m-home .scheduled-home .sh-actions button[data-sh=start]{background:#103923;color:#fff;padding:9px 13px}
+ #m-home .scheduled-home .sh-actions button.alt{background:var(--control);color:var(--ink);padding:9px 13px}
+}
