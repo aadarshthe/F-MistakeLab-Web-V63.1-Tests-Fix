@@ -1,7 +1,7 @@
 {
   "version": "63.1-library-fix",
-  "index_size": 19106,
-  "index_sha256": "352f89a93ee680262860c89f5a5f1e29a773c65a695bc7c75cdb8215026b45e4",
+  "index_size": 19214,
+  "index_sha256": "477fcc3572319ad1bb9814e455ce29181666aab5c1845a298307c7c135e7a2f0",
   "assets": {
     "fonts/OFL.txt": {
       "bytes": 4387,
@@ -179,6 +179,11 @@
       "name": "scheduled-home.css",
       "bytes": 4635,
       "sha256": "581a46bd70805c84dad75cd212818c67ce5fc57b1ece41c68b58593b4f525de3"
+    },
+    {
+      "name": "confirm-modal.css",
+      "bytes": 1258,
+      "sha256": "62a9aef970a81ed7ad09efd7fb80803e4bb757b95f4bec966d835c9b974301df"
     }
   ],
   "scripts": [
@@ -204,8 +209,8 @@
     },
     {
       "name": "03-exam-and-reports.js",
-      "bytes": 38947,
-      "sha256": "2e924117ebd8f4d041ea41e53feadab018c5652c06f343606fa8bc93af419211"
+      "bytes": 39862,
+      "sha256": "5c29672ebb0d6e3a537d4cf6a785f8452d7c34a10798e47100b1cb6b0b91767e"
     },
     {
       "name": "04-performance-analytics.js",
@@ -429,8 +434,8 @@
     },
     {
       "name": "50-personal-test-ui.js",
-      "bytes": 14331,
-      "sha256": "afc1fac8bb4b096b7b454ae0da9433f07fff72da86545840f9635a7beeadfc43"
+      "bytes": 14656,
+      "sha256": "ebb6762dd2d027d63c762cae2e9b8d436db0115d4e9ef9a0c2a9fdfe09062abe"
     },
     {
       "name": "49-personal-test-model.js",
@@ -441,6 +446,11 @@
       "name": "51-scheduled-home.js",
       "bytes": 4901,
       "sha256": "50ebeeca57b1e80193e447665131ccc0ed9043452efea7a5c2ed0b3af6dba3e6"
+    },
+    {
+      "name": "52-confirm-modal.js",
+      "bytes": 2470,
+      "sha256": "dc725f4de000004a7ad07a5d865eb9a43ef27e0fcd96d18cdf6e74787ea99059"
     }
   ],
   "vendor": [

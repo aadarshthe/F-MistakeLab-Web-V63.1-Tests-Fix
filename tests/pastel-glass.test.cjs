@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'), theme=read('css/serenity.css'), glass=read('css/pastel-glass.css');
 const source=read('js/48-pastel-glass.js');
-const url='https://drive.google.com/file/d/1nsP9804RUOod3znIKI0XtHpYTATpI-Ax/view?usp=drive_link';
+const url='https://drive.google.com/drive/folders/15IeTV1q6LsSVTfP02kLCnP5aZwhPdsjI?usp=sharing';
 test('the six exact reference colors replace the forest palette',()=>{
   for(const color of ['#111111','#F7F3EF','#FFE59A','#EFB5C1','#B7E1D1','#A9D3EF']) assert(theme.includes(color),color);
   for(const old of ['#1F3D2E','#6B7F4E','#A2B5A0','#DCC8A3']) assert(!theme.includes(old),old);
