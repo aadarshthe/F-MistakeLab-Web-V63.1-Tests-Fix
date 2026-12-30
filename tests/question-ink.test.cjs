@@ -1,0 +1,23 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('timed test renders a pitch-black, theme-aware question protected from muted paragraph rules',()=>{
+ const src=read('js/03-exam-and-reports.js');
+ const draw=src.split('\n').find(l=>l.startsWith('function drawQuestion(){'));
+ const host={innerHTML:''};
+ const active={name:'Test',qs:[{n:1,text:'Consider the statements:\n1. A\n2. B',opts:['First','Second']}],flags:{},answers:{}};
+ const ctx=vm.createContext({active,idx:0,$:()=>host,letters:'ABCD',esc:s=>s,ml46Confidence:()=>'',updateClock:()=>{}});
+ vm.runInContext(draw+'\ndrawQuestion()',ctx);
+ assert.match(host.innerHTML,/<p class="ml-exam-question-text" style="font-size:20px;font-weight:700;white-space:pre-wrap;color:var\(--ml-exam-question-ink,var\(--ink\)\)!important">Consider the statements:/);
+ assert.equal((host.innerHTML.match(/ml-exam-question-text/g)||[]).length,1);
+ assert.match(host.innerHTML,/A\. First/);
+ const css=read('css/quiz-polish.css');
+ assert.match(css,/#exam\s*\{\s*--ml-exam-question-ink:\s*#000000;\s*\}/);
+ assert.match(css,/body\.dark #exam\s*\{\s*--ml-exam-question-ink:\s*var\(--ink\);\s*\}/);
+ const html=read('index.html');
+ assert.match(html,/quiz-polish\.css\?v=63\.1-quiz4-black/);
+ assert.match(html,/03-exam-and-reports\.js\?v=65-black-question1/);
+});

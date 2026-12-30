@@ -62,3 +62,7 @@ body #ml-test-timer-reminder.ml-timer-reminder-urgent { border-inline-start-colo
 @media (max-width: 600px) {
   body #ml-test-timer-reminder { inset-inline-end: 12px; width: calc(100vw - 24px); }
 }
+
+/* The question itself is pitch black in light mode; keep dark-mode ink. */
+#exam { --ml-exam-question-ink: #000000; }
+body.dark #exam { --ml-exam-question-ink: var(--ink); }
